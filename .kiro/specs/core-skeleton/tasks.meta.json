@@ -1,0 +1,17 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up npm workspaces, packages, and TypeScript/Vitest tooling": [
+      {
+        "executionId": "35c472fd-6d86-4634-9478-06baef6039d1",
+        "chatSessionId": "sess_7dd6a5b1-06dd-4537-85c5-b4f8a3f39132",
+        "timestamp": 1796219078366
+      },
+      {
+        "executionId": "35c472fd-6d86-4634-9478-06baef6039d1",
+        "chatSessionId": "sess_7dd6a5b1-06dd-4537-85c5-b4f8a3f39132",
+        "timestamp": 1796219266045
+      }
+    ]
+  }
+}

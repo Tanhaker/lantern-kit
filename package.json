@@ -1,0 +1,20 @@
+{
+  "name": "lantern-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lantern Kit: offline-first starter for web apps that must keep working when the internet goes down.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "server"
+  ],
+  "scripts": {
+    "test": "vitest --run",
+    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

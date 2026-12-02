@@ -1,0 +1,26 @@
+{
+  "name": "@lantern-kit/server",
+  "version": "0.1.0",
+  "description": "Stateless Yjs sync server persisting opaque updates to Postgres.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/http.ts",
+  "types": "./src/http.ts",
+  "exports": {
+    ".": "./src/http.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "yjs": "^13.6.21"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

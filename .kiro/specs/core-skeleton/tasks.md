@@ -8,7 +8,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
 
 ## Tasks
 
-- [ ] 1. Set up npm workspaces, packages, and TypeScript/Vitest tooling
+- [x] 1. Set up npm workspaces, packages, and TypeScript/Vitest tooling
   - Create root `package.json` with npm workspaces for `packages/core` and `server` (only these two; `packages/ui` and `apps/*` are out of scope)
   - Create `packages/core/package.json` (name `@lantern-kit/core`, exports `src/index.ts`) with runtime deps `yjs`, `y-indexeddb`, `lib0` and dev deps `typescript`, `vitest`, `fast-check`, `fake-indexeddb`
   - Create `server/package.json` with deps `yjs`, `pg` and dev deps `typescript`, `vitest`, `fast-check`, `@types/node`, `@types/pg`
