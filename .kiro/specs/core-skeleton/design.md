@@ -338,7 +338,7 @@ Behavior:
 
 1. Validate `space` against `/^[A-Z2-7]{10,}$/` → else 400 (Req 6.6). Valid code proceeds normally (Req 6.7).
 2. Parse body: `{ update?: string, stateVector: string }` (base64; `update` optional) → else 400.
-3. **Skip the append when `update` is missing, or decodes to an update that contains no changes** (pull-only request): go straight to step 4 without touching storage.
+3. **Skip the append when `update` is missing, or decodes to an update that contains no changes** (pull-only request): do not append anything and do not run the compaction check; jump straight to step 5 (read all stored blobs) — the skip path is: skip append → read all stored blobs → merge/diff → respond.
 4. `store.append(space, [fromBase64(body.update)])`; run compaction check.
 5. Read all blobs, `merged = Y.mergeUpdates(...allBlobs)` — note: after compaction, readAll returns few blobs; merging is idempotent (see Idempotence property).
 6. `clientDiff = Y.diffUpdate(merged, fromBase64(body.stateVector))` (only what the client's state vector says it lacks — Req 4.2).
