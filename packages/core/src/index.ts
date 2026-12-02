@@ -4,3 +4,5 @@
  * types, schema, records, store, spaces, and sync client exports.
  */
 export const CORE_VERSION = '0.1.0';
+
+export * from './types.js';

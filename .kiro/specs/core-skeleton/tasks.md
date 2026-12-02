@@ -18,12 +18,12 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Verify the TypeScript strict compile passes with zero errors
   - Covers: Req 7.1, 7.7
 
-- [ ] 2. Define shared types (`packages/core/src/types.ts`)
+- [x] 2. Define shared types (`packages/core/src/types.ts`)
   - Create `FieldType`, `FieldSpec`, `CollectionSpec`, `SchemaSpec`, `FieldValue`, `RecordData`, `RecordValues`, `HistoryEntry`, `SyncStatus`, `SpaceInfo`, `SchemaError`, `SchemaWriteError`, `NotFoundError`, `AirplaneModeError`, `ValidationResult` exactly as specified in design §3.1–§3.5
   - No runtime code in this module; one primary export (the barrel re-exports it)
   - Covers: Req 1.1, 1.2, 5.1
 
-- [ ] 3. Implement schema parsing and validation (`packages/core/src/schema.ts`)
+- [x] 3. Implement schema parsing and validation (`packages/core/src/schema.ts`)
   - Implement `parseSchema(input: unknown): SchemaError | SchemaSpec` validating: non-empty unique field names, non-empty labels, types restricted to the nine field types, `options` present with ≥1 entry for select/multiselect (startup failure names the offending collection/field/constraint — Req 1.3)
   - Implement `conforms(collection, record)` oracle: text/longtext string; number finite (reject NaN, ±Infinity — Req 1.10); select value ∈ options (Req 1.6); multiselect array with every entry ∈ options (Req 1.7); boolean (Req 1.9); date parseable and non-NaN (Req 1.11); geo `{lat,lng}` with finite lat ∈ [−90,90] and lng ∈ [−180,180] when present (Req 1.12); photo JPEG data URL `data:image/jpeg;base64,...` with decoded payload ≤ 150 KB when present (Req 1.13); required fields present and non-empty at creation (empty string, null, undefined, empty multiselect array all fail — Req 1.8)
   - Implement `validateRecord` as the store-facing wrapper returning a descriptive per-field `{ field, constraint }` error (Req 1.5)

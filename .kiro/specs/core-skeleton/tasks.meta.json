@@ -12,6 +12,30 @@
         "chatSessionId": "sess_7dd6a5b1-06dd-4537-85c5-b4f8a3f39132",
         "timestamp": 1796219266045
       }
+    ],
+    "2. Define shared types (`packages/core/src/types.ts`)": [
+      {
+        "executionId": "0f13089a-ba33-425d-8a10-694029afc9dc",
+        "chatSessionId": "sess_02effc88-5356-4507-8b09-637e79098c8f",
+        "timestamp": 1796219525120
+      },
+      {
+        "executionId": "0f13089a-ba33-425d-8a10-694029afc9dc",
+        "chatSessionId": "sess_02effc88-5356-4507-8b09-637e79098c8f",
+        "timestamp": 1796219593388
+      }
+    ],
+    "3. Implement schema parsing and validation (`packages/core/src/schema.ts`)": [
+      {
+        "executionId": "82b8005e-2508-42eb-b0a6-e8a0e702e046",
+        "chatSessionId": "sess_5b5caf84-9823-4bf9-8178-2aca00e48c1b",
+        "timestamp": 1796219665365
+      },
+      {
+        "executionId": "82b8005e-2508-42eb-b0a6-e8a0e702e046",
+        "chatSessionId": "sess_5b5caf84-9823-4bf9-8178-2aca00e48c1b",
+        "timestamp": 1796220089160
+      }
     ]
   }
 }
