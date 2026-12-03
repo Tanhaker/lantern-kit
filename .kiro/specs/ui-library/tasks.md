@@ -1,4 +1,4 @@
-# Implementation Plan: Lantern Kit UI Library
+﻿# Implementation Plan: Lantern Kit UI Library
 
 ## Overview
 
@@ -32,6 +32,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
 - [ ] 3. Set up the `packages/ui` workspace, theme, and contrast test
   - Create `packages/ui/package.json`: name `@lantern-kit/ui`, `dependencies: { "@lantern-kit/core": "*" }` only, `peerDependencies` `react` and `react-dom` at `^18.0.0`, `devDependencies` `typescript`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` (only if needed), `@types/react`, `@types/react-dom`, `react`, `react-dom`, `fast-check`, `fake-indexeddb`
   - Add `packages/ui` to the root `package.json` `workspaces` array and run `npm install` so the workspace links resolve
+  - Add a `"typecheck": "tsc --noEmit"` script to `packages/ui/package.json` (npm runs workspace scripts from `packages/ui`, so this checks `packages/ui/tsconfig.json`, matching `core` and `server`), and append `&& npm run typecheck -w @lantern-kit/ui` to the root `package.json` `typecheck` script so the task 11 typecheck covers the UI package
   - Add `packages/ui/tsconfig.json` extending `tsconfig.base.json` (strict, `jsx: react-jsx`, DOM lib)
   - Add `packages/ui/vitest.config.ts` (`name: 'ui'`, `environment: 'jsdom'`, `include: ['src/**/*.test.{ts,tsx}']`, `setupFiles: ['./src/test/setup.ts']`) and `src/test/setup.ts` loading the `@testing-library/jest-dom` matchers; jsdom applies to this project only
   - Add `'packages/ui/vitest.config.ts'` to `projects` in the root `vitest.config.ts`
