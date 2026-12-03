@@ -96,6 +96,25 @@ export function gatedFetch(
   };
 }
 
+/** Everything a sync indicator shows, delivered together by `onChange`. */
+export interface SyncSnapshot {
+  status: SyncStatus;
+  pendingCount: number;
+  airplaneMode: boolean;
+}
+
+function snapshotsEqual(a: SyncSnapshot, b: SyncSnapshot): boolean {
+  if (a.pendingCount !== b.pendingCount || a.airplaneMode !== b.airplaneMode) {
+    return false;
+  }
+  const x = a.status;
+  const y = b.status;
+  if (x.state !== y.state) return false;
+  if (x.state === 'pending' && y.state === 'pending') return x.count === y.count;
+  if (x.state === 'error' && y.state === 'error') return x.reason === y.reason;
+  return true;
+}
+
 /** Server answered with a non-2xx status or a malformed body. */
 class ServerError extends Error {}
 
@@ -155,6 +174,8 @@ export class SyncClient {
   private pullTimer: unknown = null;
   private retryTimer: unknown = null;
   private readonly listeners = new Set<(s: SyncStatus) => void>();
+  private readonly changeListeners = new Set<(s: SyncSnapshot) => void>();
+  private lastEmitted: SyncSnapshot | null = null;
 
   constructor(opts: SyncClientOptions) {
     this.store = opts.store;
@@ -199,6 +220,17 @@ export class SyncClient {
     this.listeners.add(cb);
     return () => {
       this.listeners.delete(cb);
+    };
+  }
+
+  /**
+   * Subscribe to any change in status, pendingCount, or airplaneMode.
+   * Returns an unsubscribe function.
+   */
+  onChange(cb: (s: SyncSnapshot) => void): () => void {
+    this.changeListeners.add(cb);
+    return () => {
+      this.changeListeners.delete(cb);
     };
   }
 
@@ -271,10 +303,31 @@ export class SyncClient {
       (a.state === 'pending' && next.state === 'pending' && a.count !== next.count) ||
       (a.state === 'error' && next.state === 'error' && a.reason !== next.reason);
     this.currentStatus = next;
-    if (!changed) return;
-    for (const cb of [...this.listeners]) {
+    if (changed) {
+      for (const cb of [...this.listeners]) {
+        try {
+          cb(next);
+        } catch {
+          // A listener failure must never break sync (Req 4.9).
+        }
+      }
+    }
+    this.emitChange();
+  }
+
+  /** Notify `onChange` subscribers unless the snapshot equals the last one emitted. */
+  private emitChange(): void {
+    const snap: SyncSnapshot = {
+      status: this.currentStatus,
+      pendingCount: this.pending,
+      airplaneMode: this.airplane,
+    };
+    const last = this.lastEmitted;
+    if (last !== null && snapshotsEqual(last, snap)) return;
+    this.lastEmitted = snap;
+    for (const cb of [...this.changeListeners]) {
       try {
-        cb(next);
+        cb(snap);
       } catch {
         // A listener failure must never break sync (Req 4.9).
       }

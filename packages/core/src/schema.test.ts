@@ -9,6 +9,7 @@ import {
   PHOTO_MAX_BYTES,
   conforms,
   parseSchema,
+  photoByteLength,
   validateRecord,
 } from './schema.js';
 import type {
@@ -556,6 +557,26 @@ describe('photo validation (Req 1.13)', () => {
       field: 'snapshot',
       constraint: 'invalid-photo',
     });
+  });
+
+  it('photoByteLength returns the decoded byte count of a JPEG data URL', () => {
+    expect(photoByteLength(jpegDataUrl(3))).toBe(3);
+    expect(photoByteLength(jpegDataUrl(1000))).toBe(1000);
+    expect(photoByteLength(jpegDataUrl(1001))).toBe(1001);
+  });
+
+  it('photoByteLength returns null for a wrong MIME type', () => {
+    expect(photoByteLength('data:image/png;base64,AAAA')).toBeNull();
+  });
+
+  it('photoByteLength returns null for malformed base64', () => {
+    expect(photoByteLength('data:image/jpeg;base64,!!')).toBeNull();
+    expect(photoByteLength('data:image/jpeg;base64,AAA')).toBeNull();
+  });
+
+  it('photoByteLength measures the boundary without applying the cap', () => {
+    expect(photoByteLength(jpegDataUrl(PHOTO_MAX_BYTES))).toBe(PHOTO_MAX_BYTES);
+    expect(photoByteLength(jpegDataUrl(PHOTO_MAX_BYTES + 1))).toBe(PHOTO_MAX_BYTES + 1);
   });
 
   it('rejects a missing required photo field at creation (Req 1.8)', () => {

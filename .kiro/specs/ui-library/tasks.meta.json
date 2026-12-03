@@ -1,0 +1,150 @@
+{
+  "pbtResults": {
+    "1. Add `SyncClient.onChange` to Core (`packages/core/src/sync-client.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796305951604
+    },
+    "2. Add `photoByteLength` to Core (`packages/core/src/schema.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796306101421
+    },
+    "5. Implement `formatValue` and `compressPhoto` (pure modules)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796306796855
+    }
+  },
+  "executionHistory": {
+    "1. Add `SyncClient.onChange` to Core (`packages/core/src/sync-client.ts`)": [
+      {
+        "executionId": "7da4aabb-01a9-4970-9fdb-d9f2d19ff9a9",
+        "chatSessionId": "sess_87d96150-125d-4116-8caa-e7ab6e3fbfb5",
+        "timestamp": 1796305863713
+      },
+      {
+        "executionId": "7da4aabb-01a9-4970-9fdb-d9f2d19ff9a9",
+        "chatSessionId": "sess_87d96150-125d-4116-8caa-e7ab6e3fbfb5",
+        "timestamp": 1796305963617
+      }
+    ],
+    "2. Add `photoByteLength` to Core (`packages/core/src/schema.ts`)": [
+      {
+        "executionId": "390fa1e8-8c10-44d8-922f-d0358f2ef352",
+        "chatSessionId": "sess_0dc0f4a1-6f76-4218-8726-6fd8ccc436de",
+        "timestamp": 1796306042785
+      },
+      {
+        "executionId": "390fa1e8-8c10-44d8-922f-d0358f2ef352",
+        "chatSessionId": "sess_0dc0f4a1-6f76-4218-8726-6fd8ccc436de",
+        "timestamp": 1796306113440
+      }
+    ],
+    "3. Set up the `packages/ui` workspace, theme, and contrast test": [
+      {
+        "executionId": "af7adffc-bcfb-4a69-8883-5ec956b60c56",
+        "chatSessionId": "sess_b8873de2-8da8-4fa5-b132-da06ca60090b",
+        "timestamp": 1796306180970
+      },
+      {
+        "executionId": "af7adffc-bcfb-4a69-8883-5ec956b60c56",
+        "chatSessionId": "sess_b8873de2-8da8-4fa5-b132-da06ca60090b",
+        "timestamp": 1796306390286
+      }
+    ],
+    "4. Implement `statusLabel` and form value conversion (pure modules)": [
+      {
+        "executionId": "87dacfad-50b0-46a4-9179-ebdb1d7c48a6",
+        "chatSessionId": "sess_e28fda60-7d3d-4933-b640-6ba080f7f729",
+        "timestamp": 1796306481288
+      },
+      {
+        "executionId": "87dacfad-50b0-46a4-9179-ebdb1d7c48a6",
+        "chatSessionId": "sess_e28fda60-7d3d-4933-b640-6ba080f7f729",
+        "timestamp": 1796306596372
+      }
+    ],
+    "5. Implement `formatValue` and `compressPhoto` (pure modules)": [
+      {
+        "executionId": "0321ee11-c025-4880-975f-e40e21bf3e19",
+        "chatSessionId": "sess_9915d45f-12f1-4871-92da-89c1267daa35",
+        "timestamp": 1796306678515
+      },
+      {
+        "executionId": "0321ee11-c025-4880-975f-e40e21bf3e19",
+        "chatSessionId": "sess_9915d45f-12f1-4871-92da-89c1267daa35",
+        "timestamp": 1796306810097
+      }
+    ],
+    "6. Implement `LanternProvider` and the four hooks (`provider.tsx`, `hooks.ts`)": [
+      {
+        "executionId": "52a049de-7c23-4f6b-9c67-d713e2a8f231",
+        "chatSessionId": "sess_f4bfb7ee-5f51-411b-b7f4-ba91c3313be5",
+        "timestamp": 1796306874045
+      },
+      {
+        "executionId": "52a049de-7c23-4f6b-9c67-d713e2a8f231",
+        "chatSessionId": "sess_f4bfb7ee-5f51-411b-b7f4-ba91c3313be5",
+        "timestamp": 1796307286650
+      }
+    ],
+    "7. Implement `SyncGhost` and `OfflineToggle`": [
+      {
+        "executionId": "1538b498-0bfa-493e-82be-ad6dddaba40d",
+        "chatSessionId": "sess_f15f52eb-60c7-4160-937d-f3ba1ee6c233",
+        "timestamp": 1796307425437
+      },
+      {
+        "executionId": "1538b498-0bfa-493e-82be-ad6dddaba40d",
+        "chatSessionId": "sess_f15f52eb-60c7-4160-937d-f3ba1ee6c233",
+        "timestamp": 1796307737003
+      }
+    ],
+    "8. Implement `SchemaForm`, `GeoField`, and `PhotoField`": [
+      {
+        "executionId": "34dbdcfe-3370-4bbf-b30b-4e2ea8f553f6",
+        "chatSessionId": "sess_6c39ab11-77ac-4bb1-95d8-708ae4c2dfeb",
+        "timestamp": 1796307835528
+      },
+      {
+        "executionId": "34dbdcfe-3370-4bbf-b30b-4e2ea8f553f6",
+        "chatSessionId": "sess_6c39ab11-77ac-4bb1-95d8-708ae4c2dfeb",
+        "timestamp": 1796309017251
+      }
+    ],
+    "9. Implement `RecordList` and `RecordHistory`": [
+      {
+        "executionId": "13dca225-97d3-4c71-90d8-a95248004a61",
+        "chatSessionId": "sess_fbf0d24e-970e-43d5-8d1c-34d67faa89ea",
+        "timestamp": 1796309144615
+      },
+      {
+        "executionId": "13dca225-97d3-4c71-90d8-a95248004a61",
+        "chatSessionId": "sess_fbf0d24e-970e-43d5-8d1c-34d67faa89ea",
+        "timestamp": 1796309367487
+      }
+    ],
+    "10. Implement `JoinSpace` and wire it as the provider's default fallback": [
+      {
+        "executionId": "2c92d3d3-e23b-4415-b3ec-504d185b9a82",
+        "chatSessionId": "sess_d183f8e2-84cc-44d8-9368-1299845c6968",
+        "timestamp": 1796309507373
+      },
+      {
+        "executionId": "2c92d3d3-e23b-4415-b3ec-504d185b9a82",
+        "chatSessionId": "sess_d183f8e2-84cc-44d8-9368-1299845c6968",
+        "timestamp": 1796309646819
+      }
+    ],
+    "11. Final checkpoint — full test run and strict typecheck": [
+      {
+        "executionId": "4cb71f1a-d5df-4116-96f6-35cd961946ff",
+        "chatSessionId": "sess_a47ee219-442a-46ba-873e-76e78d8764bc",
+        "timestamp": 1796309736006
+      },
+      {
+        "executionId": "4cb71f1a-d5df-4116-96f6-35cd961946ff",
+        "chatSessionId": "sess_a47ee219-442a-46ba-873e-76e78d8764bc",
+        "timestamp": 1796309805010
+      }
+    ]
+  }
+}

@@ -7,11 +7,12 @@
   "type": "module",
   "workspaces": [
     "packages/core",
+    "packages/ui",
     "server"
   ],
   "scripts": {
     "test": "vitest --run",
-    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server && tsc --noEmit -p tests/e2e"
+    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server && npm run typecheck -w @lantern-kit/ui && tsc --noEmit -p tests/e2e"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0",

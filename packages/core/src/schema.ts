@@ -249,11 +249,19 @@ function isGeoValue(v: unknown): boolean {
   );
 }
 
+/**
+ * Decoded byte length of a JPEG data URL, or null when the string is not a
+ * JPEG data URL or its base64 part is malformed. Does not apply the size cap.
+ */
+export function photoByteLength(dataUrl: string): number | null {
+  const m = PHOTO_DATA_URL_RE.exec(dataUrl);
+  if (m === null) return null;
+  return base64ByteLength(m[1] ?? '');
+}
+
 function isPhotoValue(v: unknown): boolean {
   if (typeof v !== 'string') return false;
-  const m = PHOTO_DATA_URL_RE.exec(v);
-  if (m === null) return false;
-  const bytes = base64ByteLength(m[1] ?? '');
+  const bytes = photoByteLength(v);
   return bytes !== null && bytes <= PHOTO_MAX_BYTES;
 }
 

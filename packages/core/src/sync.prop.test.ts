@@ -30,6 +30,14 @@
  * performs zero network calls and all local operations complete.
  *
  * **Validates: Requirements 5.7, 5.8, 5.10**
+ *
+ * **Property 4: Sync change notification honesty (Core-P1)** — for any
+ * sequence of local edits and airplane toggles, the last Sync_Snapshot an
+ * `onChange` subscriber received equals the client's current status,
+ * pendingCount, and airplaneMode, and `onStatusChange` fires exactly when
+ * `status` changes.
+ *
+ * **Validates: Requirements 14.2, 14.4, 14.6**
  */
 
 import 'fake-indexeddb/auto';
@@ -537,6 +545,82 @@ describe('Property 10: airplane-mode zero-requests (sync.prop.test.ts)', () => {
           },
         ),
         { seed: 18010, numRuns: 200 },
+      );
+    },
+    180_000,
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Property 4 (Core-P1): Sync change notification honesty
+// ---------------------------------------------------------------------------
+
+describe('Property 4: sync change notification honesty (sync.prop.test.ts)', () => {
+  it(
+    'last onChange snapshot equals the client state and onStatusChange fires exactly on status changes',
+    async () => {
+      await fc.assert(
+        fc.asyncProperty(
+          fc.array(airplaneActionArb, { minLength: 1, maxLength: 30 }),
+          async (actions) => {
+            const rig = await makeRig();
+            try {
+              const { client } = rig;
+
+              let last: {
+                status: unknown;
+                pendingCount: number;
+                airplaneMode: boolean;
+              } | null = null;
+              // Every onStatusChange call must carry a status that differs
+              // from the previous one, and the last one must be current.
+              let reported = JSON.stringify(client.status);
+              let spurious = 0;
+              client.onChange((s) => {
+                last = s;
+              });
+              client.onStatusChange((s) => {
+                const now = JSON.stringify(s);
+                if (now === reported) spurious += 1;
+                reported = now;
+              });
+
+              const observe = (): void => {
+                expect(spurious).toBe(0);
+                expect(reported).toBe(JSON.stringify(client.status));
+                if (last !== null) {
+                  expect(last).toEqual({
+                    status: client.status,
+                    pendingCount: client.pendingCount,
+                    airplaneMode: client.airplaneMode,
+                  });
+                }
+              };
+
+              client.start();
+              await vi.advanceTimersByTimeAsync(0);
+              observe();
+
+              for (const a of actions) {
+                switch (a.kind) {
+                  case 'write':
+                    expect(rig.write(a.name)).toBe(true);
+                    break;
+                  case 'tick':
+                    await vi.advanceTimersByTimeAsync(a.ms);
+                    break;
+                  case 'airplane':
+                    client.setAirplaneMode(a.on);
+                    break;
+                }
+                observe();
+              }
+            } finally {
+              await rig.teardown();
+            }
+          },
+        ),
+        { seed: 18011, numRuns: 200 },
       );
     },
     180_000,

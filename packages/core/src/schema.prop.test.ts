@@ -25,7 +25,12 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
-import { PHOTO_MAX_BYTES, conforms, validateRecord } from './schema.js';
+import {
+  PHOTO_MAX_BYTES,
+  conforms,
+  photoByteLength,
+  validateRecord,
+} from './schema.js';
 import type {
   CollectionSpec,
   FieldSpec,
@@ -460,4 +465,56 @@ describe('Property 1: validation-acceptance (schema.prop.test.ts)', () => {
       );
     },
   );
+});
+
+// ---------------------------------------------------------------------------
+// Core-P2: photo size measure agrees with validation
+// ---------------------------------------------------------------------------
+
+describe('Property 5: Photo size measure agrees with validation (Core-P2)', () => {
+  // Feature: ui-library, Property 5: Photo size measure agrees with validation (Core-P2)
+  // **Validates: Requirements 15.2, 15.3, 15.4, 15.6**
+  const photoCollection: CollectionSpec = {
+    name: 'kiosk',
+    fields: [{ name: 'snapshot', type: 'photo', label: 'snapshot', required: false }],
+  };
+
+  const b64Char = fc.constantFrom(
+    ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.split(''),
+  );
+
+  /** Near-valid data URLs: sizes around the limit, mixed MIME, bad padding/length/chars. */
+  const nearValid = fc
+    .record({
+      mime: fc.constantFrom('jpeg', 'jpeg', 'jpeg', 'png'),
+      bytes: fc.oneof(
+        fc.integer({ min: 0, max: 64 }),
+        fc.integer({ min: PHOTO_MAX_BYTES - 4, max: PHOTO_MAX_BYTES + 4 }),
+      ),
+      mutation: fc.constantFrom('none', 'none', 'none', 'trim', 'badchar', 'extrapad', 'ws'),
+    })
+    .map(({ mime, bytes, mutation }) => {
+      let body = jpegDataUrl(bytes).slice('data:image/jpeg;base64,'.length);
+      if (mutation === 'trim') body = body.slice(0, -1);
+      else if (mutation === 'badchar') body = '!' + body.slice(1);
+      else if (mutation === 'extrapad') body += '=';
+      else if (mutation === 'ws') body = body.slice(0, 4) + ' ' + body.slice(4);
+      return `data:image/${mime};base64,${body}`;
+    });
+
+  const shortBase64 = fc
+    .array(b64Char, { maxLength: 24 })
+    .map((cs) => `data:image/jpeg;base64,${cs.join('')}`);
+
+  it('photoByteLength(s) is a number <= PHOTO_MAX_BYTES exactly when conforms accepts s', () => {
+    fc.assert(
+      fc.property(fc.oneof(fc.string(), shortBase64, nearValid), (s) => {
+        const len = photoByteLength(s);
+        const measured = len !== null && len <= PHOTO_MAX_BYTES;
+        const accepted = conforms(photoCollection, { snapshot: s }).ok;
+        expect(measured).toBe(accepted);
+      }),
+      { seed: 12345, numRuns: 300 },
+    );
+  });
 });

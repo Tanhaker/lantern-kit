@@ -8,7 +8,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
 
 ## Tasks
 
-- [ ] 1. Add `SyncClient.onChange` to Core (`packages/core/src/sync-client.ts`)
+- [x] 1. Add `SyncClient.onChange` to Core (`packages/core/src/sync-client.ts`)
   - Add a `Sync_Snapshot` type `{ status, pendingCount, airplaneMode }` and export it, with `onChange`, from the Core barrel (`packages/core/src/index.ts`)
   - Add a second listener set `changeListeners` beside the existing `onStatusChange` set; `onChange(cb)` returns an unsubscribe function with the same shape as `onStatusChange`
   - Add one `emitChange()` call at the end of `setStatus`, after `currentStatus` is assigned; it snapshots `{ status, pendingCount, airplaneMode }` and skips the call when the snapshot equals the last one it emitted
@@ -19,7 +19,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - **Property 4: Sync change notification honesty (Core-P1)**
   - **Validates: Requirements 14.2, 14.4, 14.6**
 
-- [ ] 2. Add `photoByteLength` to Core (`packages/core/src/schema.ts`)
+- [x] 2. Add `photoByteLength` to Core (`packages/core/src/schema.ts`)
   - Add `export function photoByteLength(dataUrl: string): number | null` using the existing `PHOTO_DATA_URL_RE` and `base64ByteLength`; return null when the regex does not match or the base64 part is malformed
   - Refactor `isPhotoValue` to call `photoByteLength` and compare against `PHOTO_MAX_BYTES`; same regex, same helper, identical behavior for every input
   - Confirm the Core barrel re-exports the new name (the barrel already re-exports `schema.js`; add a barrel line only if it does not)
@@ -29,7 +29,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - **Property 5: Photo size measure agrees with validation (Core-P2)**
   - **Validates: Requirements 15.2, 15.3, 15.4, 15.6**
 
-- [ ] 3. Set up the `packages/ui` workspace, theme, and contrast test
+- [x] 3. Set up the `packages/ui` workspace, theme, and contrast test
   - Create `packages/ui/package.json`: name `@lantern-kit/ui`, `dependencies: { "@lantern-kit/core": "*" }` only, `peerDependencies` `react` and `react-dom` at `^18.0.0`, `devDependencies` `typescript`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` (only if needed), `@types/react`, `@types/react-dom`, `react`, `react-dom`, `fast-check`, `fake-indexeddb`
   - Add `packages/ui` to the root `package.json` `workspaces` array and run `npm install` so the workspace links resolve
   - Add a `"typecheck": "tsc --noEmit"` script to `packages/ui/package.json` (npm runs workspace scripts from `packages/ui`, so this checks `packages/ui/tsconfig.json`, matching `core` and `server`), and append `&& npm run typecheck -w @lantern-kit/ui` to the root `package.json` `typecheck` script so the task 11 typecheck covers the UI package
@@ -44,7 +44,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Add a smoke test that the barrel imports, and add an import-direction check (a test scanning `packages/ui/src` and `packages/core/src` sources: UI imports Core only by package name, never `apps/*`, and Core never imports `@lantern-kit/ui`)
   - Covers: Req 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 2.1, 2.2, 2.3, 2.4, 2.8, 13.6
 
-- [ ] 4. Implement `statusLabel` and form value conversion (pure modules)
+- [x] 4. Implement `statusLabel` and form value conversion (pure modules)
   - `src/status-label.ts`: `statusLabel(status, pendingCount)` returning `{ state, text }` per design §3.3; `synced` with `pendingCount > 0` is promoted to `pending`; pending text includes the count; offline, syncing, and error keep their state key and append the count when `pendingCount > 0`; error text includes `status.reason`; export the Synced_Label text as a constant
   - `src/form-values.ts`: `toFormInput`, `fromFormInput`, `buildValues` per design §3.3 (date `slice(0, 10)`; empty string to null for number, select, date, photo; empty `lat` and `lng` to null; non-finite number string returned raw; one bad geo coordinate becomes `NaN`; `buildValues` omits null results on create and includes only changed fields on update)
   - Write example-based tests `status-label.test.ts` (each of the five states, pending count text, error reason, airplane-independent) and `form-values.test.ts` (each field type's conversion, empty-string cases, raw non-finite number string, geo `NaN` side, create versus update `buildValues`, untouched stored datetime never rewritten)
@@ -57,7 +57,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - **Property 2: Form value round-trip (P-UI2)**
   - **Validates: Requirements 6.1, 6.2, 6.8**
 
-- [ ] 5. Implement `formatValue` and `compressPhoto` (pure modules)
+- [x] 5. Implement `formatValue` and `compressPhoto` (pure modules)
   - `src/format-value.ts`: `formatValue(field, value)` per design §3.3 and Req 16: `null` or absent returns "empty"; photo returns `{ kind: 'photo', alt }` and never the data URL as text; geo returns `lat.toFixed(5), lng.toFixed(5)`; multiselect joined with `, `; everything else `String(value)`; pure, no side effects
   - `src/compress-photo.ts`: `PhotoEncoder` type, `CompressResult`, and `compressPhoto(file, encoder)` iterating a fixed 8-step table of decreasing `(maxDimension, quality)`; measure each result with `photoByteLength` and `PHOTO_MAX_BYTES` imported from `@lantern-kit/core`; stop at the first result that fits; never call the encoder a ninth time; return `photo-too-large` when every step produced a well-formed oversized result and `photo-encode-failed` when the encoder threw or returned a string `photoByteLength` rejects
   - Write example-based tests `format-value.test.ts`: null shows "empty", photo returns the `{ kind: 'photo' }` object with alt text and no data URL, geo precision, multiselect join, number/date/boolean/select passthrough
@@ -68,7 +68,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - **Property 3: Photo budget (P-UI3)**
   - **Validates: Requirements 9.3, 9.4, 9.5, 9.6, 9.7, 9.11**
 
-- [ ] 6. Implement `LanternProvider` and the four hooks (`provider.tsx`, `hooks.ts`)
+- [x] 6. Implement `LanternProvider` and the four hooks (`provider.tsx`, `hooks.ts`)
   - `provider.tsx`: `LanternProvider` and `useLantern` per design §3.1: reads `spaceManager.current()`; no current space renders `joinFallback` with an `onJoined` callback that re-reads the current space; with a space, builds one `LocalStore({ space, schema, displayName })` and one `SyncClient({ store, space, serverUrl })`; renders `<div role="status">Opening local data…</div>` until `store.ready()` resolves; `initialAirplaneMode` calls `setAirplaneMode(true)` before `sync.start()`; `accent` prop sets `--lk-accent` on the wrapper element
   - Implement the single `useEffect` keyed on the space code with a `cancelled` flag and the module-level `pendingCloses` map: cleanup calls `sync.stop()` then `store.close()` and records the close promise, and the next open awaits any pending close for the same code before constructing a new `LocalStore`; only a non-cancelled effect may call `setState`
   - Render an error element naming the invalid collection, field, or constraint when `LocalStore` construction throws (schema error), and an error element when `ready()` rejects; never render `children` in those states
@@ -79,7 +79,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Export `LanternProvider`, `useLantern`, and the four hooks from the barrel
   - Covers: Req 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 13.3
 
-- [ ] 7. Implement `SyncGhost` and `OfflineToggle`
+- [x] 7. Implement `SyncGhost` and `OfflineToggle`
   - `SyncGhost.tsx`: reads `useSyncStatus()` and `statusLabel`; shows the label text as visible text inside an `aria-live="polite"` element; five distinct lantern shapes or text markers keyed by state; `lk-float` animation class applied unless the state is `error`; appends "Airplane mode is on" text while airplane mode is on
   - `OfflineToggle.tsx`: native `<input type="checkbox" role="switch">` at least 48 px tall, visible label "Airplane mode" and visible on/off text; `checked` from `useSyncStatus().airplaneMode`; `onChange` calls `sync.setAirplaneMode(!airplaneMode)` (pointer and Space activation both work through the native checkbox)
   - Add the SyncGhost and OfflineToggle styles to `theme.css` or a colocated plain CSS file, using only Design_Tokens, with state conveyed by text or shape in addition to colour
@@ -90,7 +90,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Export both components from the barrel
   - Covers: Req 4.6, 4.7, 4.8, 4.9, 4.10, 5.1, 5.2, 5.3, 5.4, 5.5, 13.5, 13.9
 
-- [ ] 8. Implement `SchemaForm`, `GeoField`, and `PhotoField`
+- [x] 8. Implement `SchemaForm`, `GeoField`, and `PhotoField`
   - `GeoField.tsx`: "Use my location" button, two labelled number inputs "Latitude" and "Longitude" always visible and editable; injectable `getPosition` prop defaulting to `navigator.geolocation.getCurrentPosition`; shows "Finding location" while pending; on success fills both inputs; on rejection or a missing `navigator.geolocation` shows an alert that location is unavailable and coordinates can be typed; no network call
   - `PhotoField.tsx`: file input labelled with the field label, `accept="image/*"`, `capture="environment"`; injectable `encoder` prop defaulting to a canvas encoder using `toDataURL('image/jpeg', quality)`; calls `compressPhoto`; on success shows an `<img>` preview with alt text built from the field label; on error shows an alert with plain-language text for `photo-too-large` or `photo-encode-failed` and leaves the previous value untouched; "Remove photo" button while a value is present
   - `SchemaForm.tsx`: one labelled control per `FieldSpec` by type (input, textarea, numeric input, select, checkbox group, checkbox, `YYYY-MM-DD` date input, `GeoField`, `PhotoField`); visible "required" text plus `aria-required` on required fields; internal `current`, `initial`, and `dirty` state; create mode calls `store.create(collection, buildValues(...))`; with `recordId`, seeds from `useRecord` on the first non-null record, so a record that arrives after mount fills the form, with the submit button disabled until then
@@ -103,7 +103,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Export all three components from the barrel
   - Covers: Req 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 8.1, 8.2, 8.3, 8.4, 8.5, 9.1, 9.2, 9.8, 9.9, 9.10, 3.15, 5.4, 13.5, 13.10
 
-- [ ] 9. Implement `RecordList` and `RecordHistory`
+- [x] 9. Implement `RecordList` and `RecordHistory`
   - `RecordList.tsx`: `useRecords(collection, { search })`; labelled "Search" input; each record a native button row at least 48 px tall showing a title from the first non-empty text field plus `updatedBy` and `updatedAt`, with values passed through `formatValue`; activating a row calls `onSelect(record)`; empty-state text when the collection has no records; no-results state showing the search text with a "Clear search" button; "merged" Merged_Badge text when `mergedFields` is non-empty; long values truncated at 80 characters with the full text reachable through a `title` attribute or a keyboard-accessible control; photo values render as an `<img>` with alt text, never the raw data URL as text; updates on store change with no reload
   - `RecordHistory.tsx`: `useHistory(collection, id)`; entries rendered newest first with field label, `formatValue` of old and new values, `by`, and `at`; Merged_Badge on entries of merged fields plus a summary naming the merged fields; a "Restore" button per entry calling `store.restoreEntry(collection, id, indexInGetHistoryOrder, { which: restoreWhich ?? 'newValue' })` using the entry's index in the un-reversed `getHistory` order; on success shows the new entry and announces "Restored" in an `aria-live="polite"` element; on `SchemaWriteError`, `NotFoundError`, or `HistoryIndexError` shows an error alert naming the failure; empty-state text for an empty history; no network wait
   - Write component tests `RecordList.test.tsx`: rows, title and meta, `onSelect`, empty state, no-results state with Clear search, merged badge from two concurrent edits merged into one store, live update after a store write, no raw photo data URL in the rendered text, truncation affordance
@@ -111,7 +111,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Export both components from the barrel
   - Covers: Req 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 16.2, 16.5, 16.6, 16.7, 13.4, 13.11
 
-- [ ] 10. Implement `JoinSpace` and wire it as the provider's default fallback
+- [x] 10. Implement `JoinSpace` and wire it as the provider's default fallback
   - `JoinSpace.tsx`: "Create a new space" and "Join with a code" actions; create calls `SpaceManager.generateCode()` and shows the code in large monospace text with a "Copy code" button; injectable `clipboard` function defaulting to `navigator.clipboard.writeText`, shows "Copied" on success and an alert telling the user to select and copy manually (code stays selectable) when the write fails or is unavailable; labelled "Display name" input and, in join mode, a labelled "Space code" input; submit calls `SpaceManager.join(code.trim().toUpperCase(), displayName)`; a `SpaceCodeError` shows its `message` next to the input named by its `field` linked with `aria-describedby`; a `SpaceInfo` calls `onJoined` and notifies the provider; no network request
   - Make `JoinSpace` the `LanternProvider` default `joinFallback`, wiring its `onJoined` to the provider's space re-read so that children render after joining
   - Write component tests `JoinSpace.test.tsx` (real `SpaceManager` over a localStorage mock, injected clipboard): create shows a valid 16-character code, copy success shows "Copied", copy failure shows the manual-copy alert, join trims and upper-cases the code, `SpaceCodeError` placement and `aria-describedby`, success calls `onJoined`, no fetch calls
@@ -119,7 +119,7 @@ Component tests run against a real `LocalStore` with `fake-indexeddb` and a mock
   - Export `JoinSpace` from the barrel and confirm the barrel exports every component, hook, and pure helper
   - Covers: Req 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 3.2, 3.3, 1.10, 13.3
 
-- [ ] 11. Final checkpoint — full test run and strict typecheck
+- [x] 11. Final checkpoint — full test run and strict typecheck
   - Run `npm test` at the repository root; all tests across core, ui, server, and e2e must pass
   - Run the root TypeScript typecheck across all workspaces; zero errors, and no `any` at trust boundaries without a justifying comment
   - Confirm every property (P-UI1, P-UI2, P-UI3, Core-P1, Core-P2) exists as a `*.prop.test.ts` with `numRuns >= 200` and a fixed seed, and that the existing Core and server suites still pass unchanged

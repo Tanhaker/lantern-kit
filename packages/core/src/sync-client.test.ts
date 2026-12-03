@@ -389,3 +389,74 @@ describe('SyncClient airplane mode', () => {
     expect(client.status).toEqual({ state: 'offline' });
   });
 });
+
+describe('SyncClient.onChange (Req 14)', () => {
+  it('fires with a full snapshot when the status changes', async () => {
+    const seen: Array<{ state: string; pendingCount: number; airplaneMode: boolean }> = [];
+    client.onChange((s) =>
+      seen.push({
+        state: s.status.state,
+        pendingCount: s.pendingCount,
+        airplaneMode: s.airplaneMode,
+      }),
+    );
+    await startAndSettle();
+    addGuest();
+    expect(seen.at(-1)).toEqual({ state: 'pending', pendingCount: 1, airplaneMode: false });
+    await tick(5000);
+    expect(seen.at(-1)).toEqual({ state: 'synced', pendingCount: 0, airplaneMode: false });
+  });
+
+  it('fires on a pendingCount change while status stays offline, without onStatusChange', async () => {
+    client.setAirplaneMode(true);
+    await startAndSettle();
+    expect(client.status).toEqual({ state: 'offline' });
+
+    const statusCalls = vi.fn();
+    const changes: number[] = [];
+    client.onStatusChange(statusCalls);
+    client.onChange((s) => changes.push(s.pendingCount));
+
+    addGuest('Caspar Spectre');
+    addGuest('Tilda Gloam');
+
+    expect(client.status).toEqual({ state: 'offline' });
+    expect(statusCalls).not.toHaveBeenCalled();
+    expect(changes).toEqual([1, 2]);
+  });
+
+  it('fires when airplane mode is toggled while the status is already offline', async () => {
+    online = false;
+    await startAndSettle();
+    expect(client.status).toEqual({ state: 'offline' });
+
+    const changes: boolean[] = [];
+    client.onChange((s) => changes.push(s.airplaneMode));
+    client.setAirplaneMode(true);
+    client.setAirplaneMode(false);
+    expect(changes[0]).toBe(true);
+    expect(changes.at(-1)).toBe(false);
+  });
+
+  it('does not repeat an identical snapshot', async () => {
+    const cb = vi.fn();
+    client.onChange(cb);
+    await startAndSettle();
+    const before = cb.mock.calls.length;
+    client.setAirplaneMode(false); // no-op: already off
+    expect(cb.mock.calls.length).toBe(before);
+  });
+
+  it('stops calling after unsubscribe and survives a throwing listener', async () => {
+    const cb = vi.fn();
+    const off = client.onChange(cb);
+    client.onChange(() => {
+      throw new Error('listener failure');
+    });
+    client.setAirplaneMode(true);
+    expect(cb).toHaveBeenCalledTimes(1);
+    off();
+    client.setAirplaneMode(false);
+    expect(cb).toHaveBeenCalledTimes(1);
+  });
+});
