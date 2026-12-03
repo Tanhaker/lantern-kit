@@ -31,13 +31,13 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `schema.test.ts`: each field type's accept and reject cases, including geo boundary values (±90 / ±180), photo size boundary, duplicate field names, missing select options
   - Covers: Req 1.3–1.13
 
-- [ ] 4. Write property test for validation-acceptance (`packages/core/src/schema.prop.test.ts`)
+- [x] 4. Write property test for validation-acceptance (`packages/core/src/schema.prop.test.ts`)
   - **Property 1: Validation-acceptance** — for generated schemas and candidate records, the Local_Store accepts the record exactly when `conforms` accepts it, and every rejection names the failing field and constraint
   - fast-check, ≥200 runs, fixed seed; generators build schemas from the nine field types and records that conform or violate exactly one constraint
   - **Validates: Requirements 1.4–1.14**
 
-- [ ] 5. Implement record operations and history (`packages/core/src/records.ts`, `packages/core/src/history.ts`)
-  - `createRecord` / `updateRecord` / `deleteRecord` operating on the Y.Doc structure from design §3.2: `doc.getMap('collections')` → per-collection Y.Map → per-record Y.Map with `id`, `createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `deleted` tombstone, nested `fields` Y.Map, `history` Y.Array, `revs` Y.Map of per-field revision counters
+- [x] 5. Implement record operations and history (`packages/core/src/records.ts`, `packages/core/src/history.ts`)
+  - `createRecord` / `updateRecord` / `deleteRecord` operating on the Y.Doc structure from design §3.2: each collection is its own root-level type `doc.getMap(\`collection:${name}\`)` → per-record Y.Map with `id`, `createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `deleted` tombstone, nested `fields` Y.Map, `history` Y.Array, `revs` Y.Map of per-field revision counters (root-level same-named types merge across replicas, avoiding the concurrent-nested-map loss found by Property 3)
   - Write path: validate → single `doc.transact()` → field writes → bump `revs[field]` → append `HistoryEntry` (old value, new value, `by`, `at`, `baseRev` = pre-increment revision) → set metadata (updatedAt/updatedBy on update; createdAt/createdBy on create — Req 2.7, 2.8)
   - `deleteRecord` sets `deleted: true` only; record data and history retained (Req 2.5)
   - Ids from `crypto.randomUUID()` (Req 2.9)
@@ -47,7 +47,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `records.test.ts` / `history.test.ts`: metadata assignment, tombstone retention, restore-either-value, merged-flag derivation and clearing after a later edit
   - Covers: Req 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6
 
-- [ ] 6. Implement LocalStore with y-indexeddb persistence (`packages/core/src/store.ts`)
+- [x] 6. Implement LocalStore with y-indexeddb persistence (`packages/core/src/store.ts`)
   - `LocalStore` class per design §3.3: constructor takes `space`, `schema`, `displayName`, injectable `indexedDbFactory`; owns one `Y.Doc` per space; binds `y-indexeddb` with a database name derived from the space code; observer flushes on every transaction (Req 2.1, 2.2)
   - Public API: `create`, `update`, `delete`, `restoreEntry`, `get` (tombstoned → null), `list` with `includeDeleted` option, `getHistory` (works for tombstoned), `getMergedFields`, `subscribe` (observe-based, per collection), exposed `doc` for the SyncClient
   - All writes are synchronous-local transactions with zero network access (Req 2.3, 2.4); rejected writes are atomic (nothing applied)
@@ -56,7 +56,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `store.test.ts` with `fake-indexeddb`: offline create/update/delete complete, tombstoned record returns null from `get` but full history from `getHistory`, subscription fires on change, relaunch round-trip restores records, history, and tombstones
   - Covers: Req 2.1–2.6, 3.2
 
-- [ ] 7. Write property tests for persistence round-trip and no-lost-edits (`packages/core/src/store.prop.test.ts`)
+- [x] 7. Write property tests for persistence round-trip and no-lost-edits (`packages/core/src/store.prop.test.ts`)
   - **Property 2: Persistence round-trip** — for any sequence of generated local operations, saving the Y.Doc to IndexedDB (fake-indexeddb in Node) and reloading yields a document equal to the in-memory one (records, fields, history, tombstones); metadata `createdAt/By/updatedAt/By` correct; all generated record ids pairwise distinct
   - **Validates: Requirements 2.1, 2.2, 2.5, 2.6, 2.7, 2.8, 2.9, 7.5**
   - **Property 3: No-lost-edits** — for any operations across replicas under the adversarial delivery scheduler, after convergence every edit appears in the merged history, history arrays only ever grow, tombstoned records retain full history
@@ -64,7 +64,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Place in `store.prop.test.ts` (Property 3 needs the harness from task 8; write the harness-dependent part after task 8 completes, keeping the property definition in this file)
   - Covers: Req 7.3 (part), 7.5, 7.6
 
-- [ ] 8. Build the multi-replica test harness (`packages/core/src/test/harness.ts`)
+- [x] 8. Build the multi-replica test harness (`packages/core/src/test/harness.ts`)
   - N in-memory `LocalStore` replicas sharing one logical space (fake-indexeddb with per-replica databases)
   - Operation generator (`fc.record` of random ops): `create`, `update(recordId, field, value)`, `delete`, `restoreEntry(entryIndex, { which })`, with fictional fixtures only (names like "Caspar Spectre", "Moira Boglarka"; locations like "Whispering Fen Shelter" — Req 7.4)
   - Delivery scheduler: collects Yjs updates from each replica, delivers to the others in random order, with random duplication (same update applied twice) and random partitions (subset of replicas isolated, later healed)

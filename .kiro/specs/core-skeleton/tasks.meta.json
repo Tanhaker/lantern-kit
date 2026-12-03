@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4. Write property test for validation-acceptance (`packages/core/src/schema.prop.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796220486770
+    }
+  },
   "executionHistory": {
     "1. Set up npm workspaces, packages, and TypeScript/Vitest tooling": [
       {
@@ -35,6 +40,71 @@
         "executionId": "82b8005e-2508-42eb-b0a6-e8a0e702e046",
         "chatSessionId": "sess_5b5caf84-9823-4bf9-8178-2aca00e48c1b",
         "timestamp": 1796220089160
+      }
+    ],
+    "4. Write property test for validation-acceptance (`packages/core/src/schema.prop.test.ts`)": [
+      {
+        "executionId": "a33afd79-f79e-4d43-ad22-645b5f9b6f0b",
+        "chatSessionId": "sess_102c7c7b-7ec2-44de-b24a-051eef4ad7f4",
+        "timestamp": 1796220296274
+      },
+      {
+        "executionId": "a33afd79-f79e-4d43-ad22-645b5f9b6f0b",
+        "chatSessionId": "sess_102c7c7b-7ec2-44de-b24a-051eef4ad7f4",
+        "timestamp": 1796220499991
+      }
+    ],
+    "5. Implement record operations and history (`packages/core/src/records.ts`, `packages/core/src/history.ts`)": [
+      {
+        "executionId": "74077feb-95dc-4c16-b4cb-67877ba3e36d",
+        "chatSessionId": "sess_0bbbf5cf-b056-457d-9893-5c075ee59576",
+        "timestamp": 1796220962262
+      },
+      {
+        "executionId": "74077feb-95dc-4c16-b4cb-67877ba3e36d",
+        "chatSessionId": "sess_0bbbf5cf-b056-457d-9893-5c075ee59576",
+        "timestamp": 1796227029373
+      }
+    ],
+    "6. Implement LocalStore with y-indexeddb persistence (`packages/core/src/store.ts`)": [
+      {
+        "executionId": "37252eb4-e337-4bad-b6ac-c029e213068d",
+        "chatSessionId": "sess_9f1fc7f6-6503-4160-832c-ea430464a309",
+        "timestamp": 1796227044278
+      },
+      {
+        "executionId": "37252eb4-e337-4bad-b6ac-c029e213068d",
+        "chatSessionId": "sess_9f1fc7f6-6503-4160-832c-ea430464a309",
+        "timestamp": 1796236018812
+      }
+    ],
+    "7. Write property tests for persistence round-trip and no-lost-edits (`packages/core/src/store.prop.test.ts`)": [
+      {
+        "executionId": "85e0b1fc-9b3e-4958-9694-e8e0ec6434fe",
+        "chatSessionId": "sess_1a8a7156-7335-4230-a1e3-4f80147b7c06",
+        "timestamp": 1796236031349
+      },
+      {
+        "executionId": "85e0b1fc-9b3e-4958-9694-e8e0ec6434fe",
+        "chatSessionId": "sess_1a8a7156-7335-4230-a1e3-4f80147b7c06",
+        "timestamp": 1796236235526
+      }
+    ],
+    "8. Build the multi-replica test harness (`packages/core/src/test/harness.ts`)": [
+      {
+        "executionId": "241ca370-d0d4-4c4b-9299-9cb1be0e45bf",
+        "chatSessionId": "sess_7e27f7e3-5eef-45fa-9231-3e0d92a1559f",
+        "timestamp": 1796237109835
+      },
+      {
+        "executionId": "a8f99a5b-a33c-4c95-ab4b-53be731c8dc8",
+        "chatSessionId": "sess_6f07493e-cbde-4657-8a53-d948df2472f7",
+        "timestamp": 1796283470087
+      },
+      {
+        "executionId": "a8f99a5b-a33c-4c95-ab4b-53be731c8dc8",
+        "chatSessionId": "sess_6f07493e-cbde-4657-8a53-d948df2472f7",
+        "timestamp": 1796283830590
       }
     ]
   }

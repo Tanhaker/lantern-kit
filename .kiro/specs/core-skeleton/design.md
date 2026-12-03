@@ -125,10 +125,10 @@ Validation rules (all enforced in `conforms`, generated as edge cases in the PBT
 
 ### 3.2 Data model on the Y.Doc (`types.ts`, `store.ts`, `history.ts`)
 
-One `Y.Doc` per space. Top level:
+One `Y.Doc` per space. Top level — each collection is its own **root-level** Yjs type (no shared parent map):
 
 ```
-doc.getMap('collections'): Y.Map<collectionName, Y.Map<recordId, RecordMap>>
+doc.getMap(`collection:${collectionName}`): Y.Map<recordId, RecordMap>   // one root type per collection
 RecordMap = Y.Map {
   id: string
   createdAt: number          // epoch ms
@@ -141,6 +141,8 @@ RecordMap = Y.Map {
   revs: Y.Map<fieldName, number>   // per-field revision counters
 }
 ```
+
+**Why root-level collection types.** A collection must NOT be a nested entry of a shared `collections` root map: when two replicas concurrently set the same key of that root map to two different freshly-created `Y.Map`s (each replica creating the collection's first record), Yjs map conflict resolution keeps only one nested map, silently discarding the loser and every record inside it. Yjs integrates same-named root types across replicas, so `collection:<name>` roots merge: concurrent first-record creation on two replicas converges with both records alive (the harness regression test covers exactly this).
 
 ```ts
 export interface HistoryEntry {
