@@ -9,6 +9,7 @@ export default defineConfig({
     projects: [
       'packages/core/vitest.config.ts',
       'server/vitest.config.ts',
+      'tests/e2e/vitest.config.ts',
     ],
   },
 });

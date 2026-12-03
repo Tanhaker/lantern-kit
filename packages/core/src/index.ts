@@ -6,6 +6,11 @@
 export const CORE_VERSION = '0.1.0';
 
 export * from './types.js';
+export * from './schema.js';
 export * from './history.js';
 export * from './records.js';
 export * from './store.js';
+export * from './status.js';
+export * from './codec.js';
+export * from './sync-client.js';
+export * from './spaces.js';

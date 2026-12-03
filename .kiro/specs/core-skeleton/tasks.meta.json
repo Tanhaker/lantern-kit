@@ -3,6 +3,10 @@
     "4. Write property test for validation-acceptance (`packages/core/src/schema.prop.test.ts`)": {
       "status": "passed",
       "lastRunTimestamp": 1796220486770
+    },
+    "13. Write property test for server round-trip (`server/src/handle-sync.prop.test.ts`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796285066145
     }
   },
   "executionHistory": {
@@ -105,6 +109,186 @@
         "executionId": "a8f99a5b-a33c-4c95-ab4b-53be731c8dc8",
         "chatSessionId": "sess_6f07493e-cbde-4657-8a53-d948df2472f7",
         "timestamp": 1796283830590
+      }
+    ],
+    "9. Write property tests for concurrent edits (`packages/core/src/history.prop.test.ts`)": [
+      {
+        "executionId": "ada37606-72f7-4adc-a621-0948f92f6b1d",
+        "chatSessionId": "sess_917d85cf-ff92-41c9-82fa-f3d7d04706f4",
+        "timestamp": 1796284181391
+      },
+      {
+        "executionId": "ea72a47a-f2da-4825-af82-11df076f072a",
+        "chatSessionId": "sess_917d85cf-ff92-41c9-82fa-f3d7d04706f4",
+        "timestamp": 1796284537303
+      }
+    ],
+    "10. Checkpoint — harness and store verified": [
+      {
+        "executionId": "6d561214-84a4-49c9-a22a-671e314e8618",
+        "chatSessionId": "sess_7e1877f3-6469-40d7-bd8f-d859102e92d2",
+        "timestamp": 1796284686051
+      },
+      {
+        "executionId": "6d561214-84a4-49c9-a22a-671e314e8618",
+        "chatSessionId": "sess_7e1877f3-6469-40d7-bd8f-d859102e92d2",
+        "timestamp": 1796284722221
+      }
+    ],
+    "11. Implement server codec, SyncStore interface, and in-memory store (`server/src/sync-store.ts`, shared codec)": [
+      {
+        "executionId": "c724fcab-a86e-4dc3-9693-5c62919b209e",
+        "chatSessionId": "sess_1ba3abeb-1885-47f1-9da3-9e248ade00db",
+        "timestamp": 1796284756960
+      },
+      {
+        "executionId": "c724fcab-a86e-4dc3-9693-5c62919b209e",
+        "chatSessionId": "sess_1ba3abeb-1885-47f1-9da3-9e248ade00db",
+        "timestamp": 1796284811114
+      }
+    ],
+    "12. Implement pure `handleSync` (`server/src/handle-sync.ts`)": [
+      {
+        "executionId": "a79cb0fc-4560-4f08-a140-3bf40f37fcd4",
+        "chatSessionId": "sess_adfba22e-2659-4f4f-8783-614a217f5422",
+        "timestamp": 1796284874673
+      },
+      {
+        "executionId": "a79cb0fc-4560-4f08-a140-3bf40f37fcd4",
+        "chatSessionId": "sess_adfba22e-2659-4f4f-8783-614a217f5422",
+        "timestamp": 1796284943999
+      }
+    ],
+    "13. Write property test for server round-trip (`server/src/handle-sync.prop.test.ts`)": [
+      {
+        "executionId": "0714a963-99a6-49eb-8ba0-ae6a0a884cb2",
+        "chatSessionId": "sess_fddfcd55-5cf6-4680-9a3a-70567a5fa72d",
+        "timestamp": 1796285006591
+      },
+      {
+        "executionId": "0714a963-99a6-49eb-8ba0-ae6a0a884cb2",
+        "chatSessionId": "sess_fddfcd55-5cf6-4680-9a3a-70567a5fa72d",
+        "timestamp": 1796285080364
+      }
+    ],
+    "14. Implement Postgres SyncStore with crash-safe compaction (`server/src/db.ts`, `server/src/sync-store.ts`)": [
+      {
+        "executionId": "3ca6a280-16ce-4484-8771-b45aaae654d4",
+        "chatSessionId": "sess_2c7aeae1-0a05-47ab-b5c6-70bd92585efe",
+        "timestamp": 1796285192017
+      },
+      {
+        "executionId": "3ca6a280-16ce-4484-8771-b45aaae654d4",
+        "chatSessionId": "sess_2c7aeae1-0a05-47ab-b5c6-70bd92585efe",
+        "timestamp": 1796285276504
+      }
+    ],
+    "15. Implement the HTTP entry (`server/src/http.ts`)": [
+      {
+        "executionId": "e8a9ae22-3862-4ee5-a2ac-b0df99a239ab",
+        "chatSessionId": "sess_212705b2-fec2-47ea-8333-690a9e4969ab",
+        "timestamp": 1796285330571
+      },
+      {
+        "executionId": "e8a9ae22-3862-4ee5-a2ac-b0df99a239ab",
+        "chatSessionId": "sess_212705b2-fec2-47ea-8333-690a9e4969ab",
+        "timestamp": 1796285418498
+      }
+    ],
+    "16. Implement the sync status state machine (`packages/core/src/status.ts`)": [
+      {
+        "executionId": "ccd0458e-db9c-4f24-8375-deba81e728b2",
+        "chatSessionId": "sess_0ca75f76-fc5c-4c6f-a160-4d6e96d9df6f",
+        "timestamp": 1796285445701
+      },
+      {
+        "executionId": "ccd0458e-db9c-4f24-8375-deba81e728b2",
+        "chatSessionId": "sess_0ca75f76-fc5c-4c6f-a160-4d6e96d9df6f",
+        "timestamp": 1796285525249
+      }
+    ],
+    "17. Implement the sync client with airplane-mode gated fetch (`packages/core/src/sync-client.ts`)": [
+      {
+        "executionId": "7bc93c6d-5287-41ae-b546-7848cd5fd0b7",
+        "chatSessionId": "sess_24f52f29-cf46-4dcf-b399-4c4ad74b84a4",
+        "timestamp": 1796285561615
+      },
+      {
+        "executionId": "7bc93c6d-5287-41ae-b546-7848cd5fd0b7",
+        "chatSessionId": "sess_24f52f29-cf46-4dcf-b399-4c4ad74b84a4",
+        "timestamp": 1796285813444
+      }
+    ],
+    "18. Write property tests for convergence, idempotence, pending-accounting, and airplane zero-requests (`packages/core/src/sync.prop.test.ts`)": [
+      {
+        "executionId": "11f5f327-156b-46cc-8a58-ff8e4e22ecb4",
+        "chatSessionId": "sess_0a2402b4-95af-4bda-b500-5cdc94b69938",
+        "timestamp": 1796285887489
+      },
+      {
+        "executionId": "11f5f327-156b-46cc-8a58-ff8e4e22ecb4",
+        "chatSessionId": "sess_0a2402b4-95af-4bda-b500-5cdc94b69938",
+        "timestamp": 1796286054075
+      }
+    ],
+    "19. Checkpoint — sync client verified": [
+      {
+        "executionId": "5998fad4-6b7f-44a9-b0f4-56abaa8b9b93",
+        "chatSessionId": "sess_9e4cae32-770d-4c3a-b47a-cc086fbee7a6",
+        "timestamp": 1796286083781
+      },
+      {
+        "executionId": "5998fad4-6b7f-44a9-b0f4-56abaa8b9b93",
+        "chatSessionId": "sess_9e4cae32-770d-4c3a-b47a-cc086fbee7a6",
+        "timestamp": 1796286122573
+      }
+    ],
+    "20. Implement spaces (`packages/core/src/spaces.ts`)": [
+      {
+        "executionId": "6a281bd9-0e4e-4065-859c-9a8433629081",
+        "chatSessionId": "sess_d0fa3f00-0c9e-49d4-b683-c81f32f4b182",
+        "timestamp": 1796286147905
+      },
+      {
+        "executionId": "6a281bd9-0e4e-4065-859c-9a8433629081",
+        "chatSessionId": "sess_d0fa3f00-0c9e-49d4-b683-c81f32f4b182",
+        "timestamp": 1796286265750
+      }
+    ],
+    "21. Write property test for space-code validity (`packages/core/src/spaces.prop.test.ts`)": [
+      {
+        "executionId": "299df262-7845-465c-99ec-b78c91883e39",
+        "chatSessionId": "sess_33b39f92-7e1c-43d0-8bb7-8233f9dd370c",
+        "timestamp": 1796286323600
+      },
+      {
+        "executionId": "299df262-7845-465c-99ec-b78c91883e39",
+        "chatSessionId": "sess_33b39f92-7e1c-43d0-8bb7-8233f9dd370c",
+        "timestamp": 1796286400944
+      }
+    ],
+    "22. Final barrel exports and cross-workspace smoke": [
+      {
+        "executionId": "3ef3d215-403f-4203-824b-f83be9108775",
+        "chatSessionId": "sess_e0d7c4c5-6634-45cd-a885-a14fb50a72b0",
+        "timestamp": 1796286433438
+      },
+      {
+        "executionId": "3ef3d215-403f-4203-824b-f83be9108775",
+        "chatSessionId": "sess_e0d7c4c5-6634-45cd-a885-a14fb50a72b0",
+        "timestamp": 1796286608748
+      }
+    ],
+    "23. Final checkpoint — full test run and strict build": [
+      {
+        "executionId": "3ef3d215-403f-4203-824b-f83be9108775",
+        "chatSessionId": "sess_e0d7c4c5-6634-45cd-a885-a14fb50a72b0",
+        "timestamp": 1796286612850
+      },
+      {
+        "executionId": "3ef3d215-403f-4203-824b-f83be9108775",
+        "chatSessionId": "sess_e0d7c4c5-6634-45cd-a885-a14fb50a72b0",
+        "timestamp": 1796286794859
       }
     ]
   }

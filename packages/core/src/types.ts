@@ -136,6 +136,14 @@ export interface SpaceInfo {
   joinedAt: number;
 }
 
+/** Rejected join: invalid space code or empty display name (Req 6.2). */
+export interface SpaceCodeError {
+  kind: 'SpaceCodeError';
+  /** 'code' for a malformed space code, 'displayName' for an empty name. */
+  field: 'code' | 'displayName';
+  message: string;
+}
+
 // ---------------------------------------------------------------------------
 // Errors (Req 1.3, 1.5)
 // ---------------------------------------------------------------------------

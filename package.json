@@ -11,9 +11,10 @@
   ],
   "scripts": {
     "test": "vitest --run",
-    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server"
+    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server && tsc --noEmit -p tests/e2e"
   },
   "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
     "typescript": "^5.7.2",
     "vitest": "^3.0.5"
   }

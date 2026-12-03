@@ -73,7 +73,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `harness.test.ts`: two replicas exchanging updates converge; duplicate delivery is a no-op; partition-then-heal converges
   - Covers: Req 7.3, 7.4, 4.11 (test infrastructure)
 
-- [ ] 9. Write property tests for concurrent edits (`packages/core/src/history.prop.test.ts`)
+- [x] 9. Write property tests for concurrent edits (`packages/core/src/history.prop.test.ts`)
   - **Property 4: Concurrent-different-fields** — two replicas concurrently edit different fields of one record; after exchange both new values survive in the merged record
   - **Validates: Requirements 3.8**
   - **Property 5: Concurrent-same-field** — two replicas concurrently edit the same field; after exchange every replica resolves to the same winning value; the derived merged flag is computed identically on every replica from history alone; the losing value is retained as a History_Entry on every replica; the flag clears on every replica after any later edit or restore to that field
@@ -81,18 +81,18 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Use the harness delivery scheduler with reordering, duplication, and partition-then-heal
   - Covers: Req 3.3, 3.4, 3.5, 3.8, 3.9, 7.3
 
-- [ ] 10. Checkpoint — harness and store verified
+- [x] 10. Checkpoint — harness and store verified
   - Run `npm test`; all tests must pass before continuing.
   - Ask the user if questions arise.
 
-- [ ] 11. Implement server codec, SyncStore interface, and in-memory store (`server/src/sync-store.ts`, shared codec)
+- [x] 11. Implement server codec, SyncStore interface, and in-memory store (`server/src/sync-store.ts`, shared codec)
   - `SyncStore` interface: `append(space, blobs)`, `readAll(space)` in insertion order, `compact(space)` — per design §3.6
   - `InMemorySyncStore` implementing it (used in tests only)
   - base64 ↔ Uint8Array helpers in `server/src/codec.ts` (or re-export a shared implementation) — used by both server and core wire formats
   - Write example-based unit tests `sync-store.test.ts` for the in-memory store: append preserves order, readAll returns all blobs, compact replaces all rows with one merged blob
   - Covers: Req 4.1, 4.10
 
-- [ ] 12. Implement pure `handleSync` (`server/src/handle-sync.ts`)
+- [x] 12. Implement pure `handleSync` (`server/src/handle-sync.ts`)
   - Signature per design: `handleSync(store: SyncStore): (space, body) => Promise<{ code: 200; update; stateVector } | { code: 400 | 500; error }>`
   - Validate `space` against `/^[A-Z2-7]{10,}$/` → 400 otherwise, before any store access (Req 6.6, 6.7)
   - Parse body `{ update?: string, stateVector: string }` base64 → 400 on malformed shape/base64; missing `update` is a valid pull-only request, not an error
@@ -102,12 +102,12 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `handle-sync.test.ts`: 200 push, 200 pull-only with no store write, 400 invalid space (short / non-base32), 400 malformed body, 400 invalid base64, valid 16-char code processes normally
   - Covers: Req 4.1, 4.2, 4.3, 4.4, 6.6, 6.7
 
-- [ ] 13. Write property test for server round-trip (`server/src/handle-sync.prop.test.ts`)
+- [x] 13. Write property test for server round-trip (`server/src/handle-sync.prop.test.ts`)
   - **Property 8: Server round-trip** — for any set of client updates pushed to `handleSync` (in-memory store) in any order with arbitrary duplicates, the merged result of the server's returned diffs applied to a fresh replica equals `Y.mergeUpdates` applied to the same updates directly; the returned state vector is consistent with the merged update
   - **Validates: Requirements 4.1, 4.2, 4.10, 4.13**
   - Covers: Req 4.13, 7.3
 
-- [ ] 14. Implement Postgres SyncStore with crash-safe compaction (`server/src/db.ts`, `server/src/sync-store.ts`)
+- [x] 14. Implement Postgres SyncStore with crash-safe compaction (`server/src/db.ts`, `server/src/sync-store.ts`)
   - Migration creating the single `updates` table (`id BIGSERIAL PK`, `space TEXT NOT NULL`, `data BYTEA NOT NULL`, `created_at TIMESTAMPTZ`) plus `updates_space_idx ON (space, id)`
   - `append`: single `INSERT` with `unnest`-style multi-row insert per request
   - `readAll`: `SELECT data ... ORDER BY id`
@@ -117,20 +117,20 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - The integration tests must skip automatically when `DATABASE_URL` is not set: wrap the suite in `describe.skipIf(!process.env.DATABASE_URL)` so `npm test` passes on machines with no Postgres configured
   - Covers: Req 4.1, 4.5, 4.10
 
-- [ ] 15. Implement the HTTP entry (`server/src/http.ts`)
+- [x] 15. Implement the HTTP entry (`server/src/http.ts`)
   - Thin Node `http` server on port 8787 routing `POST /api/sync/:space` to the `handleSync` closure over the Postgres store; permissive CORS for app origins
   - Serverless-capable adapter exporting the same closure as a request handler (pooled Postgres connection per invocation); no in-memory session state, any instance serves any space (Req 4.5)
   - No domain imports: `server` never imports `@lantern-kit/core`
   - Write example-based tests `http.test.ts` (local entry via fetch against an ephemeral port or supertest): 200 happy path push, 200 pull-only (body without `update`, no store write observed), 400 invalid space, 400 malformed body, 400 invalid base64, CORS headers present
   - Covers: Req 4.5, 6.5, 6.6, 6.7
 
-- [ ] 16. Implement the sync status state machine (`packages/core/src/status.ts`)
+- [x] 16. Implement the sync status state machine (`packages/core/src/status.ts`)
   - Pure `nextStatus(current, event)` over the five states (synced, pending, syncing, offline, error) and events (LOCAL_CHANGE, PUSH_START, PULL_START, SUCCESS, NO_RESPONSE, HTTP_ERROR, AIRPLANE_ON, AIRPLANE_OFF), exactly per the transition table in design §3.5
   - `AIRPLANE_ON` from any state → offline, pendingCount kept separately readable; `AIRPLANE_OFF` → retry within 5 s, resume as pending if changes exist
   - Write example-based unit tests `status.test.ts`: every edge in the table, including synced-never-while-pending and airplane transitions
   - Covers: Req 5.1, 5.6, 5.8, 5.9
 
-- [ ] 17. Implement the sync client with airplane-mode gated fetch (`packages/core/src/sync-client.ts`)
+- [x] 17. Implement the sync client with airplane-mode gated fetch (`packages/core/src/sync-client.ts`)
   - `SyncClient` per design §3.5: injectable `fetchImpl`, injectable timers; push within 5 s of a local change (throttled), pull every 15 s and on `window.focus` (Req 4.6, 4.7)
   - Push: `Y.encodeStateAsUpdate(doc, lastServerStateVector)`; body omits `update` when `pendingCount === 0` (pull-only request)
   - Apply: `Y.applyUpdate(doc, update, 'remote')` so remote transactions never count as pending; persist `lastServerStateVector` to localStorage alongside the space
@@ -141,7 +141,7 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `sync-client.test.ts` with Vitest fake timers and a deterministic mock fetch: push within 5 s, pull every 15 s, backoff sequence and 60 s cap, status transitions on no-response/4xx/5xx, pull-only body when pending is 0, airplane-on → fetch counter 0 and status offline, airplane-off → resume within 5 s, edits during flight remain pending
   - Covers: Req 4.6, 4.7, 4.8, 4.9, 5.1–5.10, 6.5
 
-- [ ] 18. Write property tests for convergence, idempotence, pending-accounting, and airplane zero-requests (`packages/core/src/sync.prop.test.ts`)
+- [x] 18. Write property tests for convergence, idempotence, pending-accounting, and airplane zero-requests (`packages/core/src/sync.prop.test.ts`)
   - **Property 6: Convergence** — for any generated operation sequences on N replicas and any delivery order (reordering, duplication, partition-then-heal), once all updates are exchanged all replicas hold identical document state; derived merged flags identical everywhere
   - **Validates: Requirements 4.11**
   - **Property 7: Idempotence** — applying any update U to any state D twice equals applying it once; duplicate deliveries converge to the same state as single deliveries
@@ -152,11 +152,11 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - **Validates: Requirements 5.7, 5.8, 5.10**
   - Covers: Req 4.11, 4.12, 4.14, 5.1–5.3, 5.6–5.8, 5.10, 7.3
 
-- [ ] 19. Checkpoint — sync client verified
+- [x] 19. Checkpoint — sync client verified
   - Run `npm test`; all tests must pass before continuing.
   - Ask the user if questions arise.
 
-- [ ] 20. Implement spaces (`packages/core/src/spaces.ts`)
+- [x] 20. Implement spaces (`packages/core/src/spaces.ts`)
   - `SpaceManager.generateCode()`: 16 chars of base32 (`ABCDEFGHIJKLMNOPQRSTUVWXYZ234567`) from Web Crypto `getRandomValues` (Req 6.1)
   - `join(code, displayName)`: validate `/^[A-Z2-7]{10,}$/` and non-empty display name; persist `{ code, displayName, joinedAt }` to localStorage key `lantern.spaces`; zero network (Req 6.2, 6.3)
   - `current()`, `list()`, `leave()`; space available on relaunch without re-entry (Req 6.4); no accounts, logins, or passwords anywhere
@@ -164,19 +164,19 @@ Tasks build incrementally: workspace scaffolding, then schema, then the local st
   - Write example-based unit tests `spaces.test.ts` with a localStorage mock: join round-trip across "relaunch", rejection of invalid codes, no network calls observed, generated codes valid/16-char
   - Covers: Req 6.1–6.4
 
-- [ ] 21. Write property test for space-code validity (`packages/core/src/spaces.prop.test.ts`)
+- [x] 21. Write property test for space-code validity (`packages/core/src/spaces.prop.test.ts`)
   - **Property 11: Space-code validity** — `join` accepts exactly the codes matching `/^[A-Z2-7]{10,}$/` and rejects all others; all generated codes are valid, 16 chars, unique across calls; `handleSync` (in-memory store) returns 400 for exactly the invalid codes
   - **Validates: Requirements 6.1, 6.2, 6.6, 6.7**
   - Covers: Req 6.1, 6.2, 6.6, 6.7, 7.3
 
-- [ ] 22. Final barrel exports and cross-workspace smoke
+- [x] 22. Final barrel exports and cross-workspace smoke
   - Add `packages/core/src/index.ts` barrel exporting types, `parseSchema`, `validateRecord`, `LocalStore`, `SpaceManager`, `SyncClient`, status helpers, codec
   - Add a cross-workspace smoke test in a root-level `tests/e2e/` folder, outside either workspace: `core` and `server` must never import each other (dependency direction `core → external`, `server → external`), so the test that exercises both lives at the repo root
   - The e2e test verifies the client wire format round-trips through the real HTTP entry with the in-memory store: push from a `LocalStore` replica, pull into a second replica, converge
   - Root `npm test` must include `tests/e2e/`: ensure the root vitest config picks up the folder, and the root `package.json` test script covers it
   - Covers: Req 7.1
 
-- [ ] 23. Final checkpoint — full test run and strict build
+- [x] 23. Final checkpoint — full test run and strict build
   - Run `npm test`; all tests must pass before continuing.
   - Run the TypeScript strict build across both workspaces; zero errors, and no `any` at trust boundaries without a justifying comment.
   - Confirm all 11 properties present as `*.prop.test.ts` with ≥200 runs and a fixed CI seed.
