@@ -56,7 +56,8 @@ describe.skipIf(!process.env.DATABASE_URL)('PostgresSyncStore (integration)', ()
     const rows = await store.readAll(space);
     expect(rows.length).toBeLessThan(POSTGRES_COMPACTION_THRESHOLD);
     expect(mergedKeys(rows)).toEqual([...keys].sort());
-  });
+    // ~200 sequential round trips: a hosted database needs far more than the 5s default.
+  }, 120_000);
 
   it('keeps a row appended while compaction is running', async () => {
     const space = freshSpace();
