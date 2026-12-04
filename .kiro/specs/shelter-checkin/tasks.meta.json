@@ -1,0 +1,332 @@
+{
+  "pbtResults": {
+    "9.1 Write `src/s1-no-lost-checkins.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796384805164
+    },
+    "9.2 Write `src/s2-concurrent-edits.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796384845221
+    }
+  },
+  "executionHistory": {
+    "1. Create the `apps/shelter` workspace and wire it into the repo root": [
+      {
+        "executionId": "56478e1c-c9db-4de7-acf7-2d83d88319b6",
+        "chatSessionId": "sess_f3d91b18-4cc6-4691-9ba6-eb1f3ac6de1f",
+        "timestamp": 1796382629323
+      },
+      {
+        "executionId": "56478e1c-c9db-4de7-acf7-2d83d88319b6",
+        "chatSessionId": "sess_f3d91b18-4cc6-4691-9ba6-eb1f3ac6de1f",
+        "timestamp": 1796382753655
+      }
+    ],
+    "2. Implement the Guest_Schema": [
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382807360
+      },
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382934318
+      }
+    ],
+    "2.1 Create `src/lantern.schema.ts`": [
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382811766
+      },
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382862076
+      }
+    ],
+    "2.2 Write schema example tests `src/lantern.schema.test.ts`": [
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382862580
+      },
+      {
+        "executionId": "b636afb5-5df0-4890-abb0-20933df2b742",
+        "chatSessionId": "sess_cd06d102-14d4-4732-a915-0d2cf436dfe4",
+        "timestamp": 1796382934057
+      }
+    ],
+    "3. Implement the app-local Two_Device_Helper (`src/test/two-device-helper.ts`)": [
+      {
+        "executionId": "92fffde2-998b-4604-8140-64587cfe459c",
+        "chatSessionId": "sess_3a3b4beb-eac8-4528-9e59-c0d505b21a39",
+        "timestamp": 1796382991957
+      },
+      {
+        "executionId": "92fffde2-998b-4604-8140-64587cfe459c",
+        "chatSessionId": "sess_3a3b4beb-eac8-4528-9e59-c0d505b21a39",
+        "timestamp": 1796383064557
+      }
+    ],
+    "4.1 Create `src/route.ts` and its tests": [
+      {
+        "executionId": "a2ef5c56-c670-4fbd-bebf-db3d9a935745",
+        "chatSessionId": "sess_343338c4-ac3c-48d1-8af3-f93c4cc8795f",
+        "timestamp": 1796383104511
+      },
+      {
+        "executionId": "a2ef5c56-c670-4fbd-bebf-db3d9a935745",
+        "chatSessionId": "sess_343338c4-ac3c-48d1-8af3-f93c4cc8795f",
+        "timestamp": 1796383169141
+      }
+    ],
+    "4.2 Create `src/App.tsx`, `src/AppShell.tsx`, and complete `src/main.tsx`": [
+      {
+        "executionId": "a2ef5c56-c670-4fbd-bebf-db3d9a935745",
+        "chatSessionId": "sess_343338c4-ac3c-48d1-8af3-f93c4cc8795f",
+        "timestamp": 1796383169768
+      },
+      {
+        "executionId": "a2ef5c56-c670-4fbd-bebf-db3d9a935745",
+        "chatSessionId": "sess_343338c4-ac3c-48d1-8af3-f93c4cc8795f",
+        "timestamp": 1796383301206
+      }
+    ],
+    "4. Build the app shell, providers, navigation, and focus management": [
+      {
+        "executionId": "a2ef5c56-c670-4fbd-bebf-db3d9a935745",
+        "chatSessionId": "sess_343338c4-ac3c-48d1-8af3-f93c4cc8795f",
+        "timestamp": 1796383301500
+      }
+    ],
+    "5.1 Create `src/screens/GuestListScreen.tsx` and wire it into `App.tsx`": [
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383419595
+      },
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383523646
+      }
+    ],
+    "5.2 Create `src/screens/CheckInScreen.tsx` and wire it into `App.tsx`": [
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383524403
+      },
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383594790
+      }
+    ],
+    "5.3 Create `src/screens/GuestDetailScreen.tsx` and wire it into `App.tsx`": [
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383594532
+      },
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383717216
+      }
+    ],
+    "5. Build the three screens": [
+      {
+        "executionId": "2addf518-8059-43f4-a8cb-3b65eb708e02",
+        "chatSessionId": "sess_0abe23d0-462a-4ed8-9bb6-8cb2a42aae9c",
+        "timestamp": 1796383717509
+      }
+    ],
+    "6.1 Add the `/api` proxy and the README": [
+      {
+        "executionId": "0dd186e4-5f51-4e1b-bb82-b67aa04dea6c",
+        "chatSessionId": "sess_93e6a27b-f494-4ac1-8b3f-c9a1b8043d06",
+        "timestamp": 1796383810939
+      },
+      {
+        "executionId": "0dd186e4-5f51-4e1b-bb82-b67aa04dea6c",
+        "chatSessionId": "sess_93e6a27b-f494-4ac1-8b3f-c9a1b8043d06",
+        "timestamp": 1796383878236
+      }
+    ],
+    "6.2 Write the static no-direct-network test `src/no-direct-network.test.ts`": [
+      {
+        "executionId": "0dd186e4-5f51-4e1b-bb82-b67aa04dea6c",
+        "chatSessionId": "sess_93e6a27b-f494-4ac1-8b3f-c9a1b8043d06",
+        "timestamp": 1796383878655
+      },
+      {
+        "executionId": "0dd186e4-5f51-4e1b-bb82-b67aa04dea6c",
+        "chatSessionId": "sess_93e6a27b-f494-4ac1-8b3f-c9a1b8043d06",
+        "timestamp": 1796383961424
+      }
+    ],
+    "6. Configure sync, the dev proxy, and network independence": [
+      {
+        "executionId": "0dd186e4-5f51-4e1b-bb82-b67aa04dea6c",
+        "chatSessionId": "sess_93e6a27b-f494-4ac1-8b3f-c9a1b8043d06",
+        "timestamp": 1796383961619
+      }
+    ],
+    "7.1 Create `scripts/make-icons.mjs` and its test": [
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384063760
+      },
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384275702
+      }
+    ],
+    "7.2 Configure `vite-plugin-pwa` in `vite.config.ts`": [
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384276471
+      },
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384400240
+      }
+    ],
+    "7.3 Write the PWA configuration test and add the offline-reload note": [
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384399873
+      },
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384485832
+      }
+    ],
+    "7. Add the PWA configuration, the icon script, and the README note": [
+      {
+        "executionId": "e10c8f7f-428c-411b-8683-813ff677b237",
+        "chatSessionId": "sess_a2260962-4597-43c2-a156-2e9b488e164a",
+        "timestamp": 1796384485997
+      }
+    ],
+    "8.1 Write `src/check-in-flow.test.tsx`": [
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384524127
+      },
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384654511
+      }
+    ],
+    "8.2 Write `src/detail-edit.test.tsx`": [
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384524959
+      },
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384654919
+      }
+    ],
+    "8.3 Write `src/airplane-and-sync.test.tsx`": [
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384525748
+      },
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384655757
+      }
+    ],
+    "8.4 Write `src/navigation.test.tsx`": [
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384525931
+      },
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384656643
+      }
+    ],
+    "8. Write the example-based flow tests": [
+      {
+        "executionId": "c72369b7-ea5c-47e6-9239-b9404f724108",
+        "chatSessionId": "sess_1cb1d1c6-4d79-455c-a7cc-7e9e5783b047",
+        "timestamp": 1796384656776
+      }
+    ],
+    "9.1 Write `src/s1-no-lost-checkins.prop.test.ts`": [
+      {
+        "executionId": "335e3c7b-b1e2-4eee-9950-0146652ad074",
+        "chatSessionId": "sess_6cdcee6f-6faa-4beb-bf2e-1180dbdf443b",
+        "timestamp": 1796384741280
+      },
+      {
+        "executionId": "335e3c7b-b1e2-4eee-9950-0146652ad074",
+        "chatSessionId": "sess_6cdcee6f-6faa-4beb-bf2e-1180dbdf443b",
+        "timestamp": 1796384857819
+      }
+    ],
+    "9.2 Write `src/s2-concurrent-edits.prop.test.ts`": [
+      {
+        "executionId": "335e3c7b-b1e2-4eee-9950-0146652ad074",
+        "chatSessionId": "sess_6cdcee6f-6faa-4beb-bf2e-1180dbdf443b",
+        "timestamp": 1796384741654
+      },
+      {
+        "executionId": "335e3c7b-b1e2-4eee-9950-0146652ad074",
+        "chatSessionId": "sess_6cdcee6f-6faa-4beb-bf2e-1180dbdf443b",
+        "timestamp": 1796384858193
+      }
+    ],
+    "9. Write the required property tests S1 and S2": [
+      {
+        "executionId": "335e3c7b-b1e2-4eee-9950-0146652ad074",
+        "chatSessionId": "sess_6cdcee6f-6faa-4beb-bf2e-1180dbdf443b",
+        "timestamp": 1796384858346
+      }
+    ],
+    "10. Write the demo-scenario test `src/demo-scenario.test.ts`": [
+      {
+        "executionId": "15158645-78c7-46dc-9d22-ad77bd358b1c",
+        "chatSessionId": "sess_7740f42e-698e-4df6-af63-c33f9a4dc605",
+        "timestamp": 1796384937057
+      },
+      {
+        "executionId": "15158645-78c7-46dc-9d22-ad77bd358b1c",
+        "chatSessionId": "sess_7740f42e-698e-4df6-af63-c33f9a4dc605",
+        "timestamp": 1796385030724
+      }
+    ],
+    "11. Write the build smoke test `src/build-smoke.test.ts` (own file)": [
+      {
+        "executionId": "1e854e71-84d2-4604-a87b-0a8c6dbf6d22",
+        "chatSessionId": "sess_83529474-c829-47dd-b5a2-0a4fcd86d88c",
+        "timestamp": 1796385061010
+      },
+      {
+        "executionId": "1e854e71-84d2-4604-a87b-0a8c6dbf6d22",
+        "chatSessionId": "sess_83529474-c829-47dd-b5a2-0a4fcd86d88c",
+        "timestamp": 1796385368866
+      }
+    ]
+  }
+}
