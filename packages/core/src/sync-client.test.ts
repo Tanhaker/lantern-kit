@@ -234,6 +234,42 @@ describe('SyncClient push/pull scheduling', () => {
     expect(server.calls).toHaveLength(2);
   });
 
+  it('shows offline as soon as the device reports it lost the connection, then recovers on online', async () => {
+    const listeners = new Map<string, () => void>();
+    client.stop();
+    client = new SyncClient({
+      store,
+      space: SPACE,
+      serverUrl: SERVER,
+      fetchImpl: server.fetchImpl,
+      storage,
+      isOnline: () => online,
+      eventTarget: {
+        addEventListener: (t, l) => listeners.set(t, l),
+        removeEventListener: (t) => listeners.delete(t),
+      },
+    });
+    await startAndSettle();
+    expect(client.status).toEqual({ state: 'synced' });
+
+    // No waiting for the next 15 s pull: the status changes on the event itself.
+    online = false;
+    listeners.get('offline')?.();
+    expect(client.status).toEqual({ state: 'offline' });
+    const callsWhileOffline = server.calls.length;
+    await tick(30000);
+    expect(server.calls).toHaveLength(callsWhileOffline);
+    expect(client.status).toEqual({ state: 'offline' });
+
+    online = true;
+    listeners.get('online')?.();
+    await tick(0);
+    expect(client.status).toEqual({ state: 'synced' });
+
+    client.stop();
+    expect(listeners.has('offline')).toBe(false);
+  });
+
   it('applies remote updates without counting them as pending and persists the server state vector', async () => {
     const other = new Y.Doc();
     other.getMap('collection:shelterGuests').set('x', new Y.Map());

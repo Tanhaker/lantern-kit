@@ -239,6 +239,7 @@ export class SyncClient {
     this.running = true;
     this.eventTarget?.addEventListener('focus', this.onFocus);
     this.eventTarget?.addEventListener('online', this.onOnline);
+    this.eventTarget?.addEventListener('offline', this.onOffline);
     if (this.airplane) return;
     void this.begin();
   }
@@ -248,6 +249,7 @@ export class SyncClient {
     this.clearAllTimers();
     this.eventTarget?.removeEventListener('focus', this.onFocus);
     this.eventTarget?.removeEventListener('online', this.onOnline);
+    this.eventTarget?.removeEventListener('offline', this.onOffline);
   }
 
   setAirplaneMode(on: boolean): void {
@@ -284,6 +286,17 @@ export class SyncClient {
     this.clearTimer('retry');
     this.nextBackoffMs = BACKOFF_INITIAL_MS;
     void this.cycle();
+  };
+
+  /**
+   * The device lost its connection. Say so at once instead of showing the
+   * last "synced" state until the next pull (up to PULL_INTERVAL_MS later);
+   * this is the same transition a cycle makes when `isOnline()` is false.
+   */
+  private readonly onOffline = (): void => {
+    if (!this.running || this.airplane) return;
+    this.setStatus({ type: 'NO_RESPONSE' });
+    this.scheduleRetry();
   };
 
   private readonly fireCycle = (): void => {
