@@ -128,9 +128,19 @@ export function SchemaForm(props: SchemaFormProps): JSX.Element {
     e.preventDefault();
     if (isUpdate && initial === null) return;
     const values = buildValues(fields, current, initial);
-    const result = isUpdate
-      ? store.update(collection, recordId, values)
-      : store.create(collection, values);
+    let result: ReturnType<typeof store.create> | ReturnType<typeof store.update>;
+    try {
+      result = isUpdate
+        ? store.update(collection, recordId, values)
+        : store.create(collection, values);
+    } catch {
+      // Never fail silently: keep what the user typed and say it was not saved.
+      setFieldErrors({});
+      setFormError(
+        'Could not save on this device. Nothing was saved. Your entries are still here. Try Save again.',
+      );
+      return;
+    }
 
     if ('kind' in result) {
       if (result.kind === 'SchemaWriteError') {

@@ -236,6 +236,21 @@ describe('SchemaForm errors', () => {
     expect(visitor()).not.toHaveAttribute('aria-invalid');
   });
 
+  it('shows a plain-language alert and keeps the entries when the write throws', async () => {
+    const onSaved = vi.fn();
+    await mount({ collection: 'visits', onSaved });
+    vi.spyOn(ctx!.store, 'create').mockImplementation(() => {
+      throw new TypeError('crypto.randomUUID is not a function');
+    });
+    fireEvent.change(visitor(), { target: { value: 'Orla Mist' } });
+    fireEvent.change(screen.getByLabelText(/^Ward/), { target: { value: 'north' } });
+    fireEvent.click(save());
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(/nothing was saved/i);
+    expect(alert).not.toHaveTextContent('randomUUID');
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(visitor()).toHaveValue('Orla Mist');
+  });
   it('moves focus to the errored field after a failed save', async () => {
     await mount({ collection: 'visits' });
     fireEvent.change(visitor(), { target: { value: 'Orla Mist' } });

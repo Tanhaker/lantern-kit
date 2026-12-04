@@ -4,6 +4,10 @@
       "status": "passed",
       "failingExample": "Bug confirmed (test fails as expected). Dev reload offline: net::ERR_INTERNET_DISCONNECTED (H1). Create with crypto.randomUUID unavailable / http://<LAN IPv4>:4601: pageerror \"crypto.randomUUID is not a function\", no form alert, record not created (H2). indexedDB.open rejected: stuck on \"Opening local data…\" with no alert (H2). Hung /api while online: indicator stayed \"syncing\" >20s in run 1 (H3).",
       "lastRunTimestamp": 1796413762954
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796417626010
     }
   },
   "executionHistory": {
@@ -29,6 +33,16 @@
         "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
         "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
         "timestamp": 1796411252574
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796417225833
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796417703119
       }
     ],
     "3.1 Implement the fix": [
@@ -36,6 +50,16 @@
         "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
         "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
         "timestamp": 1796411252732
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796417703405
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796418197150
       }
     ],
     "3.2 Verify bug condition exploration test now passes": [
@@ -43,6 +67,11 @@
         "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
         "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
         "timestamp": 1796411252862
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796418197363
       }
     ],
     "3.3 Verify preservation tests still pass": [

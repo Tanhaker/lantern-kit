@@ -24,6 +24,8 @@ After the first load, the app and the observations saved on the device reopen wi
 
 Offline reload is checked by hand in a browser, not by automated tests: build and preview the app, load it once, then go offline and reload.
 
+**Dev server limit:** `npm run dev` has no service worker, so reloading offline fails there (the browser shows its offline page). Always check offline reload with `npm run build -w @lantern-kit/app-survey` and `npm run preview -w @lantern-kit/app-survey`. Also open the app on `localhost` or `https`: on a plain-`http://` LAN address some browser features are missing, though saving records still works.
+
 The in-app Airplane_Mode toggle stops `SyncClient` requests only. It does not stop the browser from loading the app shell.
 
 ## Deployment

@@ -121,6 +121,15 @@ describe('LanternProvider', () => {
     expect(screen.queryByText(/ready/)).toBeNull();
   });
 
+  it('shows a plain-language error when the store never opens (bounded wait)', async () => {
+    vi.spyOn(LocalStore.prototype, 'ready').mockReturnValue(new Promise<void>(() => {}));
+    renderProvider(joinedManager(), { openTimeoutMs: 50 });
+    expect(screen.getByRole('status')).toHaveTextContent('Opening local data');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(/Could not open local data/);
+    expect(alert).toHaveTextContent(/taking too long/);
+    expect(screen.queryByText(/ready/)).toBeNull();
+  });
   it('passes the display name through so updatedBy equals it', async () => {
     renderProvider(joinedManager('Caspar Spectre'));
     await screen.findByText('Whispering Fen Shelter ready');

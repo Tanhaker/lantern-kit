@@ -17,7 +17,7 @@
   - Mark task complete when the test is written, run, and failures are documented
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-- [~] 2. Write preservation property tests (BEFORE implementing fix)
+- [x] 2. Write preservation property tests (BEFORE implementing fix)
   - **Property 2: Preservation** - Online sync, merge, airplane silence and validation
   - **IMPORTANT**: Follow observation-first methodology
   - Observe on UNFIXED code: the existing suites pass (`npm test`): `sync.prop.test.ts`, `store.prop.test.ts`, `history.prop.test.ts`, `spaces.prop.test.ts`, `status-label.prop.test.ts`, shelter `s1`/`s2` and survey `f1` property tests
@@ -30,7 +30,7 @@
 
 - [ ] 3. Fix for offline save failure
 
-  - [~] 3.1 Implement the fix
+  - [x] 3.1 Implement the fix
     - Apply only the changes whose candidate was confirmed in task 1; leave the others out and record that in `findings.md`
     - H1: enable the PWA dev service worker in both apps' `pwa-manifest.ts` / `vite.config.ts`, or document `build` + `preview` for offline checks
     - H2: `try/catch` around `store.create/update` in `SchemaForm.tsx` with a plain-language form error; make `LocalStore.ready()` reject on open failure and bound the wait in `provider.tsx`; if confirmed, add a `crypto.getRandomValues` id fallback in `records.ts` with `records.id.prop.test.ts`
@@ -43,7 +43,7 @@
     - _Preservation: Preservation Requirements from design_
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7_
 
-  - [~] 3.2 Verify bug condition exploration test now passes
+  - [-] 3.2 Verify bug condition exploration test now passes
     - **Property 1: Expected Behavior** - Offline save is durable, visible and honest
     - **IMPORTANT**: Re-run the SAME test from task 1 - do NOT write a new test
     - The test from task 1 encodes the expected behavior

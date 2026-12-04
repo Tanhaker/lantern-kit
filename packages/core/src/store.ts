@@ -131,7 +131,18 @@ export class LocalStore {
 
   /** Resolves once the persisted Yjs state has been loaded into the doc. */
   async ready(): Promise<void> {
-    await this.persistence.whenSynced;
+    // y-indexeddb's `whenSynced` never settles when `indexedDB.open` fails, so
+    // race it against the open promise, which does reject. Rejecting here lets
+    // the UI tell the user instead of waiting forever.
+    const opened = (this.persistence as unknown as { _db?: Promise<unknown> })._db;
+    if (opened === undefined) {
+      await this.persistence.whenSynced;
+      return;
+    }
+    await Promise.race([
+      this.persistence.whenSynced,
+      opened.then(() => new Promise<never>(() => {})),
+    ]);
   }
 
   /**

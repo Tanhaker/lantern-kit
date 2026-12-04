@@ -50,6 +50,8 @@ export interface LanternProviderProps {
   /** Rendered when no space is current. A function receives `onJoined`. */
   joinFallback?: ReactNode | ((props: JoinFallbackProps) => ReactNode);
   initialAirplaneMode?: boolean;
+  /** Longest wait for the on-device store to open before showing an error. Default 10 s. */
+  openTimeoutMs?: number;
   /** Sets `--lk-accent` on the provider's wrapper element. */
   accent?: string;
   children: ReactNode;
@@ -71,12 +73,16 @@ type State =
   | { kind: 'ready-error'; message: string }
   | { kind: 'ready'; ctx: InternalContext };
 
+/** Default bound on opening the on-device store (blocked or failing IndexedDB). */
+export const OPEN_TIMEOUT_MS = 10_000;
+
 function messageOf(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
 export function LanternProvider(props: LanternProviderProps): JSX.Element {
   const { schema, serverUrl, joinFallback, initialAirplaneMode, accent, children } = props;
+  const openTimeoutMs = props.openTimeoutMs ?? OPEN_TIMEOUT_MS;
 
   const defaultManager = useRef<SpaceManager | null>(null);
   if (props.spaceManager === undefined && defaultManager.current === null) {
@@ -115,13 +121,28 @@ export function LanternProvider(props: LanternProviderProps): JSX.Element {
       const sync = new SyncClient({ store, space: code, serverUrl });
       opened = { store, sync };
 
+      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        await store.ready();
+        await Promise.race([
+          store.ready(),
+          new Promise<never>((_, reject) => {
+            timer = setTimeout(
+              () =>
+                reject(
+                  new Error(
+                    'This is taking too long. Close other tabs of this app, then reload. Your saved data is not deleted.',
+                  ),
+                ),
+              openTimeoutMs,
+            );
+          }),
+        ]);
       } catch (e) {
         if (!cancelled) setState({ kind: 'ready-error', message: messageOf(e) });
         return;
-      }
-      if (cancelled) return; // cleanup closes this store
+      } finally {
+        clearTimeout(timer);
+      }      if (cancelled) return; // cleanup closes this store
 
       const parsed = parseSchema(schema);
       if ('kind' in parsed) {
