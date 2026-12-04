@@ -29,8 +29,8 @@ describe('make-icons', () => {
   });
 
   it('reads token colours from theme.css', () => {
-    expect(colors.bg).toEqual([0x14, 0x10, 0x0c]);
-    expect(colors.body).toEqual([0xff, 0xb0, 0x00]);
+    expect(colors.bg).toEqual([0x00, 0x00, 0x00]);
+    expect(colors.body).toEqual([0xff, 0x5a, 0x1f]);
   });
 
   for (const [size, extent] of [

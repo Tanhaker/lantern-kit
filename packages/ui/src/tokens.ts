@@ -42,6 +42,7 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   { name: 'control border on surface', fg: TOKEN_BORDER, bg: TOKEN_SURFACE, min: CONTRAST_LARGE_TEXT_AND_UI },
   { name: 'focus ring on background', fg: TOKEN_FOCUS_RING_COLOR, bg: TOKEN_BG, min: CONTRAST_LARGE_TEXT_AND_UI },
   { name: 'focus ring on surface', fg: TOKEN_FOCUS_RING_COLOR, bg: TOKEN_SURFACE, min: CONTRAST_LARGE_TEXT_AND_UI },
+  { name: 'badge text on badge', fg: '--lk-badge-text', bg: '--lk-badge-bg', min: CONTRAST_NORMAL_TEXT },
   // The focus ring is drawn outside the control (outline-offset), so its adjacent
   // background is the page or surface, never the accent fill of a button.
 ];

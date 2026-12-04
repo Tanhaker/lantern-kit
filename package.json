@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "test": "vitest --run",
-    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server && npm run typecheck -w @lantern-kit/ui && npm run typecheck -w @lantern-kit/app-shelter && tsc --noEmit -p tests/e2e"
+    "typecheck": "npm run typecheck -w @lantern-kit/core && npm run typecheck -w @lantern-kit/server && npm run typecheck -w @lantern-kit/ui && npm run typecheck -w @lantern-kit/app-shelter && npm run typecheck -w @lantern-kit/app-survey && tsc --noEmit -p tests/e2e"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0",

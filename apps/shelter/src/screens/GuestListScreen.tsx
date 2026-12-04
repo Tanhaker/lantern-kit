@@ -11,7 +11,7 @@ export function GuestListScreen({ headingRef }: ScreenProps): JSX.Element {
       </h2>
       <button
         type="button"
-        className="lk-button"
+        className="lk-button lk-button--primary"
         onClick={() => {
           window.location.hash = routeToHash({ kind: 'check-in' });
         }}

@@ -11,6 +11,7 @@ export default defineConfig({
       'packages/ui/vitest.config.ts',
       'server/vitest.config.ts',
       'apps/shelter/vitest.config.ts',
+      'apps/survey/vitest.config.ts',
       'tests/e2e/vitest.config.ts',
     ],
   },

@@ -1,0 +1,283 @@
+{
+  "pbtResults": {
+    "6.2 Write `src/f1-offline-convergence.prop.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796396470616
+    }
+  },
+  "executionHistory": {
+    "1. Create the `apps/survey` workspace, PWA tooling, and root wiring": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395425511
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395436270
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395558989
+      }
+    ],
+    "2.1 Create `src/lantern.schema.ts`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395425710
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395563140
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395607295
+      }
+    ],
+    "2.2 Write the schema test `src/lantern.schema.test.ts`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395425980
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395611980
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395704351
+      }
+    ],
+    "3.1 Create `src/route.ts` and `src/route.test.ts`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426134
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395563456
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395607649
+      }
+    ],
+    "3.2 Create `src/App.tsx`, `src/AppShell.tsx`, and complete `src/main.tsx`; test the shell and navigation": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426262
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395612742
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395704950
+      }
+    ],
+    "4.1 Create `src/screens/ObservationListScreen.tsx` and wire it into `App.tsx`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426418
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395713569
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396033196
+      }
+    ],
+    "4.2 Create `src/screens/NewObservationScreen.tsx`, wire it into `App.tsx`, and write the create-flow test": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426571
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396033803
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396178702
+      }
+    ],
+    "4.3 Create `src/screens/ObservationDetailScreen.tsx`, wire it into `App.tsx`, and test it": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426692
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396178994
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396286482
+      }
+    ],
+    "5.1 Write `src/navigation.test.tsx` and `src/airplane-mode.test.tsx`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426815
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396290240
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396398772
+      }
+    ],
+    "5.2 Write `src/no-direct-network.test.ts`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395426934
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396290962
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396399530
+      }
+    ],
+    "5.3 Write `src/pwa-manifest.test.ts` and `src/build-smoke.test.ts` (own file)": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395427119
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396291528
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396400444
+      }
+    ],
+    "6.1 Create `src/test/two-device-helper.ts` and its test": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395427269
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396292120
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396400768
+      }
+    ],
+    "6.2 Write `src/f1-offline-convergence.prop.test.ts`": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395427410
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396406105
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396485002
+      }
+    ],
+    "7. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395427579
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396485373
+      },
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396751705
+      }
+    ],
+    "2. Implement the Observation_Schema": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395704485
+      }
+    ],
+    "3. Build the app shell, routing, and focus management": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796395705075
+      }
+    ],
+    "4. Build the three screens": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396286747
+      }
+    ],
+    "5. Write the navigation, airplane-mode, network, and PWA tests": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396400595
+      }
+    ],
+    "6. Add the Two_Device_Helper and the single property test F1": [
+      {
+        "executionId": "8c53c530-048e-452f-90ab-5cb5cee19c9a",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796396485140
+      }
+    ]
+  }
+}
