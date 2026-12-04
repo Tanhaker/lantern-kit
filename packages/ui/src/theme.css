@@ -1029,3 +1029,54 @@ body {
   font-size: 1.25rem;
   letter-spacing: 0.08em;
 }
+
+/* ---------------------------------------------------------------------------
+   First-run guide on the list screens (plain-language "what is this").
+   Heading and primary action keep their shared row above it.
+   --------------------------------------------------------------------------- */
+#root main section:has(> .lk-guide) > h2,
+#root main section:has(> .lk-guide) > .lk-button--primary {
+  order: -1;
+}
+
+.lk-guide {
+  border: 1px solid var(--lk-line-strong);
+  border-left: 3px solid var(--lk-accent);
+  border-radius: 4px;
+  background: var(--lk-glass);
+  -webkit-backdrop-filter: var(--lk-blur);
+  backdrop-filter: var(--lk-blur);
+  padding: var(--lk-space-3) var(--lk-space-4);
+}
+
+.lk-guide > summary {
+  cursor: pointer;
+  min-height: var(--lk-touch-min);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--lk-text);
+}
+
+.lk-guide > p {
+  margin: var(--lk-space-2) 0 0;
+  color: var(--lk-text-muted);
+  line-height: 1.5;
+}
+
+.lk-guide > p strong {
+  color: var(--lk-text);
+}
+
+.lk-guide__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: var(--lk-accent);
+  color: var(--lk-accent-text);
+  font-weight: 700;
+  font-size: 0.85em;
+}

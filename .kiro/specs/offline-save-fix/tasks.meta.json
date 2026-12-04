@@ -1,0 +1,63 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test (real browser)": {
+      "status": "passed",
+      "failingExample": "Bug confirmed (test fails as expected). Dev reload offline: net::ERR_INTERNET_DISCONNECTED (H1). Create with crypto.randomUUID unavailable / http://<LAN IPv4>:4601: pageerror \"crypto.randomUUID is not a function\", no form alert, record not created (H2). indexedDB.open rejected: stuck on \"Opening local data…\" with no alert (H2). Hung /api while online: indicator stayed \"syncing\" >20s in run 1 (H3).",
+      "lastRunTimestamp": 1796413762954
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test (real browser)": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411252355
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411256968
+      },
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796413781552
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411252574
+      }
+    ],
+    "3.1 Implement the fix": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411252732
+      }
+    ],
+    "3.2 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411252862
+      }
+    ],
+    "3.3 Verify preservation tests still pass": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411252991
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "946749bf-8a12-41a3-aba1-a2918bfa75cc",
+        "chatSessionId": "sess_28e0a6ec-a8e3-44aa-afed-63942c3307dd",
+        "timestamp": 1796411253120
+      }
+    ]
+  }
+}

@@ -144,7 +144,7 @@ Implementation is TypeScript strict throughout. The app adds no code to Core or 
   - Keep this test in its own file so the default timeout of every other test file stays untouched
   - _Requirements: 10.5, 10.10_
 
-- [ ] 12. Final checkpoint — full test run and strict typecheck
+- [x] 12. Final checkpoint — full test run and strict typecheck
   - Run `npm test` at the repository root; all tests across core, ui, server, and shelter must pass
   - Run the root TypeScript typecheck across all workspaces; zero errors, and no `any` at trust boundaries without a justifying comment
   - Confirm S1 and S2 exist as `*.prop.test.ts` files with `numRuns >= 200` and a fixed seed, that the existing Core, UI, and server suites still pass unchanged, and that the build smoke test leaves no temporary directory behind

@@ -163,6 +163,52 @@ async function startAndSettle(): Promise<void> {
 // Tests
 // ---------------------------------------------------------------------------
 
+describe('SyncClient request timeout (connected but no internet)', () => {
+  it('abandons a request that never answers, shows offline with the change still queued, and retries', async () => {
+    client.stop();
+    let calls = 0;
+    let answer = false;
+    client = new SyncClient({
+      store,
+      space: SPACE,
+      serverUrl: SERVER,
+      // Hangs forever, like Wi-Fi with no upstream, until `answer` is set.
+      fetchImpl: (input, init) => {
+        calls++;
+        return answer ? server.fetchImpl(input, init) : new Promise(() => {});
+      },
+      storage,
+      eventTarget: null,
+      isOnline: () => true,
+      requestTimeoutMs: 1000,
+    });
+    await startAndSettle();
+    // The first pull hangs.
+    expect(client.status).toEqual({ state: 'syncing' });
+    await tick(1000);
+    expect(client.status).toEqual({ state: 'offline' });
+
+    // Saving still works and stays queued while the network is dead.
+    addGuest();
+    expect(client.pendingCount).toBe(1);
+    // Every retry over the dead connection stays "offline", never "syncing".
+    for (let t = 0; t < 30; t++) {
+      await tick(1000);
+      expect(client.status).toEqual({ state: 'offline' });
+    }
+    expect(client.pendingCount).toBe(1);
+    const before = calls;
+    expect(before).toBeGreaterThan(1); // retries kept running
+
+    // The connection really comes back: the next retry delivers the change.
+    answer = true;
+    await tick(60_000);
+    expect(calls).toBeGreaterThan(before);
+    expect(client.pendingCount).toBe(0);
+    expect(client.status).toEqual({ state: 'synced' });
+  });
+});
+
 describe('SyncClient push/pull scheduling', () => {
   it('sends to POST {serverUrl}/api/sync/{space} only', async () => {
     await startAndSettle();

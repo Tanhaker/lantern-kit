@@ -80,7 +80,22 @@ export interface SyncClientOptions {
   eventTarget?: SyncEventTarget | null;
   /** Defaults to `navigator.onLine !== false`. */
   isOnline?: () => boolean;
+  /**
+   * A sync request that has not answered after this long is abandoned and
+   * treated like no connection. Defaults to REQUEST_TIMEOUT_MS.
+   */
+  requestTimeoutMs?: number;
 }
+
+/**
+ * Wi-Fi with no internet, a captive portal or a very weak signal can leave a
+ * request hanging while the browser still reports "online". Without a bound
+ * the status would sit on "syncing" forever and no retry would ever run.
+ */
+export const REQUEST_TIMEOUT_MS = 12_000;
+
+/** The request did not answer within `requestTimeoutMs`. */
+class RequestTimeoutError extends Error {}
 
 /**
  * Wraps `fetchImpl` so no request leaves while airplane mode is on.
@@ -159,6 +174,7 @@ export class SyncClient {
   private readonly eventTarget: SyncEventTarget | null;
   private readonly isOnline: () => boolean;
   private readonly svKey: string;
+  private readonly requestTimeoutMs: number;
 
   private running = false;
   private airplane = false;
@@ -194,6 +210,7 @@ export class SyncClient {
     this.isOnline =
       opts.isOnline ?? (() => ambient().navigator?.onLine !== false);
     this.svKey = `lantern.sync.sv.${opts.space}`;
+    this.requestTimeoutMs = opts.requestTimeoutMs ?? REQUEST_TIMEOUT_MS;
 
     this.lastServerStateVector = this.loadStateVector();
 
@@ -445,6 +462,36 @@ export class SyncClient {
     await this.cycle();
   }
 
+  /**
+   * Runs one request, rejecting with RequestTimeoutError if it has not settled
+   * within `requestTimeoutMs`. A late answer from an abandoned request is
+   * ignored; its content is pushed or pulled again by the next cycle.
+   */
+  private withTimeout<T>(run: () => Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      let settled = false;
+      const timer = this.timers.setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        reject(new RequestTimeoutError('Sync request timed out'));
+      }, this.requestTimeoutMs);
+      run().then(
+        (value) => {
+          if (settled) return;
+          settled = true;
+          this.timers.clearTimeout(timer);
+          resolve(value);
+        },
+        (err: unknown) => {
+          if (settled) return;
+          settled = true;
+          this.timers.clearTimeout(timer);
+          reject(err);
+        },
+      );
+    });
+  }
+
   /** One push (when pending) or pull-only request. Never throws. */
   private async cycle(): Promise<void> {
     if (!this.running || this.airplane || this.inFlight) return;
@@ -461,7 +508,12 @@ export class SyncClient {
     this.inFlightCount = this.pending;
     const pushing = this.inFlightCount > 0;
     if (pushing) this.lastPushStartedAt = Date.now();
-    this.setStatus({ type: pushing ? 'PUSH_START' : 'PULL_START' });
+    // A retry while offline is a quiet probe: keep saying "offline" until a
+    // request actually gets through, instead of flashing "syncing" on every
+    // attempt over a dead connection.
+    const startEvent = { type: pushing ? 'PUSH_START' : 'PULL_START' } as const;
+    const quietProbe = this.currentStatus.state === 'offline';
+    if (!quietProbe) this.setStatus(startEvent);
 
     let failed = false;
     try {
@@ -473,22 +525,24 @@ export class SyncClient {
           Y.encodeStateAsUpdate(doc, this.lastServerStateVector ?? undefined),
         );
       }
-      const res = await this.fetchGated(this.url, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) {
-        let detail = '';
-        try {
-          const j = (await res.json()) as { error?: unknown };
-          if (typeof j.error === 'string') detail = `: ${j.error}`;
-        } catch {
-          // Body unreadable; the status code alone is the reason.
+      const json = await this.withTimeout(async () => {
+        const res = await this.fetchGated(this.url, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          let detail = '';
+          try {
+            const j = (await res.json()) as { error?: unknown };
+            if (typeof j.error === 'string') detail = `: ${j.error}`;
+          } catch {
+            // Body unreadable; the status code alone is the reason.
+          }
+          throw new ServerError(`HTTP ${res.status}${detail}`);
         }
-        throw new ServerError(`HTTP ${res.status}${detail}`);
-      }
-      const json = (await res.json()) as { update?: unknown; stateVector?: unknown };
+        return (await res.json()) as { update?: unknown; stateVector?: unknown };
+      });
       if (typeof json.update !== 'string' || typeof json.stateVector !== 'string') {
         throw new ServerError('Malformed sync response');
       }
@@ -506,6 +560,8 @@ export class SyncClient {
       this.pending = Math.max(0, this.pending - this.inFlightCount);
       this.nextBackoffMs = BACKOFF_INITIAL_MS;
       this.inFlight = false;
+      // The quiet probe got through: it is a real sync, so record its start.
+      if (quietProbe && !this.airplane) this.setStatus(startEvent);
       this.setStatus(
         this.airplane
           ? { type: 'AIRPLANE_ON' }
